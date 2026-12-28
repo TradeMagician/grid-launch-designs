@@ -1,38 +1,630 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cactus & Clay — Demo site by Grid Launch Designs</title>
-<meta name="description" content="Demo Boutique Retail website by Grid Launch Designs. Fictional business, built to show what your site could look like.">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cactus &amp; Clay — Demo site by Grid Launch Designs</title>
+<meta name="description" content="Boutique retail website concept by Grid Launch Designs.">
 <style>
-*{margin:0;box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;color:#17202a;line-height:1.6}
-.demo-bar{background:#0a1010;color:#c6ff3d;text-align:center;padding:10px 16px;font-size:14px}
-.demo-bar a{color:#fff}
-header{background:#0c1514;color:#fff;padding:18px 6vw;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:22px}nav a{color:#e5e7eb;text-decoration:none;margin-left:20px}
-.call{background:#0f766e;color:#fff!important;padding:11px 18px;border-radius:8px;font-weight:800}
-.hero{background:#0c1514;color:#fff;padding:64px 6vw}
-.eyebrow{color:#0f766e;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;filter:brightness(1.7)}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:14px 0;max-width:760px}
-.hero p{font-size:19px;color:#d6dde3;max-width:620px}
-.btn{display:inline-block;margin-top:26px;background:#0f766e;color:#fff;padding:15px 26px;border-radius:8px;font-weight:800;text-decoration:none}
-section{padding:56px 6vw}h2{font-size:32px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{border:1px solid #e2e8f0;border-radius:12px;padding:24px}.card h3{margin-bottom:8px}
-.alt{background:#f6f8f9}
-form{max-width:560px;display:grid;gap:12px}input,textarea{padding:14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;width:100%}
-button{background:#0f766e;color:#fff;border:0;padding:15px;border-radius:8px;font-weight:800;font-size:16px;cursor:pointer}
-footer{background:#0c1514;color:#cbd5e1;padding:34px 6vw;font-size:14px}
-@media(max-width:640px){nav a{margin-left:12px}.hero{padding:44px 6vw}}
-</style></head><body>
-<div class="demo-bar">Demo site by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — Cactus & Clay is a fictional Boutique Retail business. This is what your website could look like.</div>
-<header><div class="logo">Cactus & Clay</div><nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="call" href="tel:+14805550142">Call (480) 555-0142</a></nav></header>
-<div class="hero"><div class="eyebrow">Boutique Retail · East Valley, Arizona</div><h1>A calm, product-led storefront for makers and boutiques.</h1><p>Handmade home goods from Arizona makers.</p><a class="btn" href="#contact">Get a quote</a></div>
-<section id="services"><h2>What we do</h2><div class="grid"><article class="card"><h3>Shop Collections</h3><p>Ceramics, textiles, and wood goods organized the way shoppers browse.</p></article><article class="card"><h3>Maker Stories</h3><p>Every product links to the Arizona maker behind it.</p></article><article class="card"><h3>Easy Checkout</h3><p>Guest checkout, clear shipping, and returns without friction.</p></article></div></section>
-<section id="about" class="alt"><h2>About Cactus & Clay</h2><p style="max-width:720px">Cactus & Clay is a fictional demo shop created by Grid Launch Designs to show how a boutique store website can present collections and checkout cleanly.</p>
-<p style="max-width:720px;margin-top:14px">On a real build, this section carries your story, your service area, and your proof — photos of real work and reviews from real customers, added only with permission.</p></section>
-<section id="contact"><h2>Request a quote</h2>
-<p style="margin-bottom:18px">Prefer to talk? <a href="tel:+14805550142">Call (480) 555-0142</a> (demo number).</p>
-<form action="https://gridlaunchdesigns.com/#contact" method="get">
-<input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" type="tel">
-<textarea name="details" rows="4" placeholder="Tell us about the job"></textarea>
-<button type="submit">Send request (demo — goes to Grid Launch Designs)</button></form></section>
-<footer>Cactus & Clay · Demo website by <a href="https://gridlaunchdesigns.com" style="color:#c6ff3d">Grid Launch Designs</a> · Fictional business — no real services offered here.</footer>
-</body></html>
+:root{--primary:#a15c48;--accent:#7d8c6f;--ink:#33302b;--paper:#faf7f2;--mut:#8a8175;--line:#e7ded2;--deep:#3c3833}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;overflow-x:hidden;font-weight:400}
+svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{padding-left:22px!important;padding-right:22px!important;max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.eyebrow{text-transform:uppercase;letter-spacing:.32em;font-size:11.5px;font-weight:700;color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#faf7f2;font-weight:600;text-decoration:none;padding:15px 32px;border-radius:2px;border:1.5px solid var(--ink);cursor:pointer;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--primary);border-color:var(--primary)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#faf7f2}
+.banner{background:#0a1010;color:#e8f5d8;text-align:center;padding:9px 16px;font-size:13.5px;position:relative;z-index:70}
+.banner b{color:#c6ff3d}.banner a{color:#fff;font-weight:700}
+.announce{background:var(--primary);color:#fff;text-align:center;padding:9px 16px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+header{position:sticky;top:0;z-index:60;background:rgba(250,247,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{text-decoration:none;text-align:left}
+.logo-name{font-family:Georgia,serif;font-size:27px;letter-spacing:.06em;line-height:1.05}
+.logo-name em{color:var(--primary);font-style:italic}
+.logo-sub{font-size:10px;letter-spacing:.34em;color:var(--mut);text-transform:uppercase;font-weight:700}
+nav.links{display:flex;gap:32px;align-items:center}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase}
+nav.links a:hover{color:var(--primary)}
+.cart-btn{position:relative;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;font-size:13.5px;letter-spacing:.08em}
+.cart-btn .count{position:absolute;top:-8px;right:-6px;background:var(--primary);color:#fff;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+.burger{display:none;background:none;border:0;color:var(--ink);font-size:27px;cursor:pointer;line-height:1}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f4ede1,var(--paper))}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:74px 0 84px}
+.hero h1{font-size:clamp(44px,6.2vw,74px);line-height:1.04;margin:20px 0 22px}
+.hero h1 em{color:var(--primary);font-style:italic}
+.hero p.lede{font-size:18.5px;color:var(--mut);max-width:500px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-meta .t b{display:block;font-family:Georgia,serif;font-size:25px;color:var(--primary);line-height:1.15;font-weight:600}
+.hero-meta .t span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.12em}
+.hero-art{position:relative}
+.hero-frame{border-radius:220px 220px 10px 10px;overflow:hidden;box-shadow:0 34px 64px rgba(51,48,43,.18)}
+.hero-badge{position:absolute;left:-14px;bottom:38px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 19px;box-shadow:0 18px 38px rgba(51,48,43,.16);max-width:262px}
+.hero-badge b{font-family:Georgia,serif;font-size:16.5px;display:block;line-height:1.3}
+.hero-badge span{font-size:13px;color:var(--mut)}
+section{padding:86px 0}
+.sec-head{max-width:680px;margin:0 auto 48px;text-align:center}
+.sec-head h2{font-size:clamp(34px,4.8vw,52px);line-height:1.08;margin:14px 0}
+.sec-head p{color:var(--mut);font-size:17px}
+.rule{width:56px;height:2px;background:var(--primary);margin:22px auto 0}
+/* collections */
+.collections{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.col-card{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:.3s;background:#fff;text-align:left;padding:0;font:inherit}
+.col-card:hover{transform:translateY(-6px);box-shadow:0 24px 46px rgba(51,48,43,.15)}
+.col-card .scene{height:250px}.col-card .scene svg{width:100%;height:100%}
+.col-card .body{padding:24px 26px}
+.col-card h3{font-size:25px}
+.col-card p{color:var(--mut);font-size:15px;margin-top:5px}
+.col-card .go{margin-top:14px;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--primary)}
+/* shop */
+.shop-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:40px}
+.tab{background:var(--paper);border:1.5px solid var(--line);padding:10px 22px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px;letter-spacing:.06em;transition:.2s}
+.tab.on{background:var(--ink);color:#faf7f2;border-color:var(--ink)}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.prod{transition:.25s}
+.prod .ph{border-radius:10px;overflow:hidden;position:relative;background:#f4ede1}
+.prod .ph svg{width:100%;height:auto;transition:.45s}
+.prod:hover .ph svg{transform:scale(1.05)}
+.prod .badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--primary);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 11px;border-radius:999px}
+.prod h3{font-size:19px;margin-top:15px}
+.prod .sub{color:var(--mut);font-size:13.5px}
+.prod .row{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.prod .price{font-family:Georgia,serif;font-size:19px;color:var(--primary);font-weight:600}
+.prod .add{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.prod .add:hover{background:var(--ink);color:#fff}
+.prod .add.added{background:var(--accent);border-color:var(--accent);color:#fff}
+.shop-note{text-align:center;color:var(--mut);font-size:14px;margin-top:38px}
+/* story */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}
+.story-art{border-radius:12px;overflow:hidden;box-shadow:0 26px 52px rgba(51,48,43,.16)}
+.story-grid h2{font-size:clamp(34px,4.6vw,50px);line-height:1.08;margin:14px 0 18px}
+.story-grid p{color:var(--mut);font-size:17px;margin-bottom:15px}
+.sig{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--primary)}
+.values{display:grid;gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.values div{display:flex;gap:18px;padding:17px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+.values b{font-family:Georgia,serif;font-size:19px;min-width:168px;color:var(--primary)}
+.values span{color:var(--mut);font-size:15px}
+/* workshops */
+.workshops{background:var(--deep);color:#f2ece1}
+.workshops .sec-head p{color:#c9c0b2}
+.workshops .eyebrow{color:#d8a48c}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ws{background:rgba(250,247,242,.05);border:1px solid rgba(250,247,242,.18);border-radius:12px;padding:32px 28px;transition:.25s}
+.ws:hover{background:rgba(250,247,242,.09);transform:translateY(-5px)}
+.ws .when{text-transform:uppercase;letter-spacing:.2em;font-size:11.5px;font-weight:800;color:#d8a48c}
+.ws h3{font-size:25px;margin:10px 0}
+.ws p{color:#c9c0b2;font-size:15px}
+.ws .meta{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.ws .price{font-family:Georgia,serif;font-size:22px}
+.ws .seats{font-size:13px;color:#d8a48c;font-weight:700}
+.ws button{margin-top:18px;width:100%;background:transparent;border:1.5px solid #f2ece1;color:#f2ece1;padding:13px;border-radius:2px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;cursor:pointer;transition:.2s}
+.ws button:hover{background:#f2ece1;color:var(--deep)}
+.ws button.booked{background:var(--accent);border-color:var(--accent);color:#fff}
+/* testimonials */
+.testi{background:#f4ede1}
+.tcard{background:#fff;border-radius:14px;padding:42px 38px;border:1px solid var(--line);max-width:820px;margin:0 auto;text-align:center;box-shadow:0 18px 40px rgba(51,48,43,.08)}
+.stars{color:#d9a441;font-size:21px;letter-spacing:4px}
+.tcard blockquote{font-family:Georgia,serif;font-size:clamp(20px,2.7vw,26px);line-height:1.5;margin:17px 0;font-style:italic}
+.tcard .who{font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:13.5px}
+.tcard .where{color:var(--mut);font-size:14px}
+.tnav{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.tnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:19px;cursor:pointer}
+.tnav button:hover{background:var(--ink);color:#fff}
+.sample-note{text-align:center;color:var(--mut);font-size:13px;margin-top:16px}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.qa{border:1px solid var(--line);background:#fff;border-radius:10px;margin-bottom:12px;overflow:hidden}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:20px 24px;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:Georgia,serif}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.qa .a p{padding:0 24px 22px;color:var(--mut)}
+.qa.open .a{max-height:260px}
+.qa .plus{color:var(--primary);font-size:24px;line-height:1;transition:.3s;font-family:sans-serif}
+.qa.open .plus{transform:rotate(45deg)}
+/* visit / newsletter */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}
+.visit-grid h2{font-size:clamp(34px,4.6vw,50px);line-height:1.08;margin:14px 0 16px}
+.visit-grid p{color:var(--mut);font-size:17px}
+.cinfo{margin-top:28px;display:grid;gap:16px}
+.cinfo b{display:block;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;color:var(--primary)}
+.cinfo span,.cinfo a{font-size:17.5px;font-weight:600;text-decoration:none}
+.news-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:38px;box-shadow:0 22px 46px rgba(51,48,43,.1)}
+.news-card h3{font-size:27px;margin-bottom:9px}
+.news-card p{color:var(--mut);font-size:15.5px}
+.news-card form{display:flex;gap:10px;margin-top:24px}
+.news-card input{flex:1;padding:15px 17px;border:1.5px solid var(--line);border-radius:2px;font:inherit;min-width:0}
+.news-ok{display:none;background:#eef2e8;border:1.5px solid var(--accent);color:#3d4a33;border-radius:8px;padding:16px;font-weight:600;margin-top:18px}
+footer{background:var(--deep);color:#b7ad9d;padding:56px 0 60px;font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{color:#f2ece1}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(51,48,43,.5);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(410px,92vw);background:#fff;z-index:90;transform:translateX(105%);transition:transform .35s ease;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(51,48,43,.25)}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:24px}
+.drawer-head button{background:none;border:0;font-size:26px;cursor:pointer;line-height:1}
+.drawer-items{flex:1;overflow-y:auto;padding:10px 24px}
+.cart-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-row .thumb{width:58px;height:58px;border-radius:8px;overflow:hidden;flex:none;background:#f4ede1}
+.cart-row .thumb svg{width:100%;height:100%}
+.cart-row h4{font-family:Georgia,serif;font-size:16.5px;font-weight:600}
+.cart-row .sub{color:var(--mut);font-size:13px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:5px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:800}
+.cart-row .line-price{margin-left:auto;font-family:Georgia,serif;font-size:17px;color:var(--primary);font-weight:600}
+.cart-empty{text-align:center;color:var(--mut);padding:52px 10px}
+.drawer-foot{padding:22px 24px;border-top:1px solid var(--line)}
+.ship-bar{background:#f4ede1;border-radius:999px;height:9px;overflow:hidden;margin:10px 0 6px}
+.ship-fill{background:var(--accent);height:100%;width:0;transition:width .4s}
+.ship-msg{font-size:13.5px;color:var(--mut)}
+.subtotal{display:flex;justify-content:space-between;font-size:18px;margin:16px 0}
+.subtotal b{font-family:Georgia,serif;font-size:22px}
+.drawer-foot .btn{width:100%;justify-content:center}
+.checkout-ok{display:none;background:#eef2e8;border:1.5px solid var(--accent);color:#3d4a33;border-radius:8px;padding:16px;font-weight:600;margin-top:16px;font-size:14.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){
+ .hero-grid,.story-grid,.visit-grid{grid-template-columns:1fr}
+ .collections,.ws-grid{grid-template-columns:1fr 1fr}
+ nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:18px 24px;gap:17px;border-bottom:1px solid var(--line)}
+ nav.links.open{display:flex}
+ .burger{display:block}
+ .hero-badge{left:8px}
+}
+@media(max-width:640px){
+ section{padding:60px 0}
+ .collections,.ws-grid{grid-template-columns:1fr}
+ .prod-grid{grid-template-columns:1fr 1fr;gap:16px}
+ .hero-grid{padding:48px 0 58px}
+ .news-card form{flex-direction:column}
+ .values b{min-width:118px}
+}
+</style>
+</head>
+<body>
+<div class="banner" id="banner"></div>
+<div class="announce" id="announce"></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><span class="logo-name" id="logoName"></span><br><span class="logo-sub" id="logoSub"></span></a>
+ <button class="burger" id="burger" aria-label="Menu">☰</button>
+ <nav class="links" id="navLinks">
+  <a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#workshops">Workshops</a><a href="#visit">Visit</a>
+  <button class="cart-btn" id="cartOpen">Bag <span class="count" id="cartCount">0</span></button>
+ </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap hero-grid">
+ <div>
+  <div class="eyebrow" id="heroEyebrow"></div>
+  <h1 id="heroHeadline"></h1>
+  <p class="lede" id="heroSub"></p>
+  <div class="hero-ctas">
+   <a class="btn" href="#shop" id="heroCta"></a>
+   <a class="btn ghost" href="#workshops">Book a workshop</a>
+  </div>
+  <div class="hero-meta" id="heroMeta"></div>
+ </div>
+ <div class="hero-art">
+  <div class="hero-frame" id="heroArt"></div>
+  <div class="hero-badge"><b id="badgeTitle"></b><span id="badgeSub"></span></div>
+ </div>
+</div></div>
+
+<section id="collections"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Shop by collection</div><h2 id="colTitle"></h2><p id="colIntro"></p><div class="rule"></div></div>
+ <div class="collections" id="colGrid"></div>
+</div></section>
+
+<section class="shop-sec" id="shop"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">The shop</div><h2 id="shopTitle"></h2><p id="shopIntro"></p><div class="rule"></div></div>
+ <div class="tabs" id="shopTabs"></div>
+ <div class="prod-grid" id="prodGrid"></div>
+ <p class="shop-note" id="shopNote"></p>
+</div></section>
+
+<section id="story"><div class="wrap story-grid">
+ <div class="story-art reveal" id="storyArt"></div>
+ <div class="reveal">
+  <div class="eyebrow">Our story</div>
+  <h2 id="storyTitle"></h2>
+  <div id="storyParas"></div>
+  <p class="sig" id="storySig"></p>
+  <div class="values" id="values"></div>
+ </div>
+</div></section>
+
+<section class="workshops" id="workshops"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Make something</div><h2 id="wsTitle"></h2><p id="wsIntro"></p><div class="rule"></div></div>
+ <div class="ws-grid" id="wsGrid"></div>
+</div></section>
+
+<section class="testi" id="testiSec"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Kind words</div><h2>From our shelves to yours</h2><div class="rule"></div></div>
+ <div class="tcard reveal">
+  <div class="stars">★★★★★</div>
+  <blockquote id="tQuote"></blockquote>
+  <div class="who" id="tWho"></div><div class="where" id="tWhere"></div>
+ </div>
+ <div class="tnav"><button id="tPrev" aria-label="Previous">←</button><button id="tNext" aria-label="Next">→</button></div>
+ <p class="sample-note" id="tNote"></p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Good to know</div><h2>Questions, answered</h2><div class="rule"></div></div>
+ <div class="faq" id="faqList"></div>
+</div></section>
+
+<section id="visit" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap visit-grid">
+ <div class="reveal">
+  <div class="eyebrow">Visit the shop</div>
+  <h2 id="visitTitle"></h2>
+  <p id="visitIntro"></p>
+  <div class="cinfo" id="cinfo"></div>
+ </div>
+ <div class="news-card reveal">
+  <h3 id="newsTitle"></h3>
+  <p id="newsIntro"></p>
+  <form id="newsForm">
+   <input type="email" required placeholder="Your email address" id="newsEmail">
+   <button class="btn" type="submit">Join</button>
+  </form>
+  <div class="news-ok" id="newsOk"></div>
+  <p style="font-size:13px;margin-top:15px" id="newsNote"></p>
+ </div>
+</div></section>
+
+<footer><div class="wrap foot">
+ <div><b style="color:#f2ece1" id="footName"></b><br><span id="footLine"></span></div>
+ <div id="footCredit"></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+ <div class="drawer-head"><h3>Your bag</h3><button id="cartClose" aria-label="Close bag">×</button></div>
+ <div class="drawer-items" id="cartItems"></div>
+ <div class="drawer-foot">
+  <div class="ship-msg" id="shipMsg"></div>
+  <div class="ship-bar"><div class="ship-fill" id="shipFill"></div></div>
+  <div class="subtotal"><span>Subtotal</span><b id="cartTotal">$0</b></div>
+  <button class="btn" id="checkoutBtn">Checkout</button>
+  <div class="checkout-ok" id="checkoutOk"></div>
+ </div>
+</aside>
+
+<script>
+/*CONFIG-START*/
+const SITE = {
+  "mode": "demo",
+  "company": "Cactus & Clay",
+  "industry": "Boutique",
+  "tagline": "Handmade Goods · Mesa, AZ",
+  "announce": "Free shipping on orders over $75 · Local pickup always free",
+  "phoneDisplay": "(480) 555-0119",
+  "phoneHref": "tel:+14805550119",
+  "email": "hello@cactusandclay.example",
+  "address": "128 N Macdonald, Mesa, AZ 85201",
+  "hours": [
+    {"d":"Tue – Sat","h":"10:00 AM – 6:00 PM"},
+    {"d":"Sunday","h":"11:00 AM – 4:00 PM"},
+    {"d":"Monday","h":"Closed"}
+  ],
+  "colors": {"primary":"#a15c48","accent":"#7d8c6f","ink":"#33302b","paper":"#faf7f2","deep":"#3c3833"},
+  "hero": {
+    "eyebrow": "Handmade in the desert · Est. Mesa, Arizona",
+    "headline": "Small-batch goods for *slow* desert living.",
+    "sub": "Wheel-thrown pottery, desert-botanical candles, and textiles from Arizona makers — made in small batches, meant to be kept.",
+    "cta": "Shop the collection",
+    "badgeTitle": "Winter kiln opening",
+    "badgeSub": "New glaze colors, first come"
+  },
+  "stats": [
+    {"n":"40+","l":"Arizona makers stocked"},
+    {"n":"2019","l":"Family owned since"},
+    {"n":"4.9★","l":"Shop rating"},
+    {"n":"Small batch","l":"Never mass-produced"}
+  ],
+  "collectionsTitle": "Three shelves, one desert",
+  "collectionsIntro": "Everything in the shop is made within a day's drive of Mesa — most of it within the hour.",
+  "collections": [
+    {"name":"Pottery","desc":"Mugs, bowls, and vases thrown and glazed in our back-room studio.","scene":"pottery","cat":"Pottery"},
+    {"name":"Home & Candle","desc":"Soy candles, woven throws, and desert-botanical scents.","scene":"candle","cat":"Home"},
+    {"name":"Jewelry & Gifts","desc":"Turquoise, copper, and ready-to-give sets with free gift wrap.","scene":"jewelry","cat":"Jewelry"}
+  ],
+  "shopTitle": "Shop favorites",
+  "shopIntro": "The pieces that rarely stay on the shelf. Add to your bag — local pickup is ready same day.",
+  "shopNote": "Every piece is handmade, so slight variations are part of the charm. Free gift wrap and a handwritten note on request.",
+  "freeShipOver": 75,
+  "products": [
+    {"name":"Sonoran Sunrise Mug","sub":"12 oz · speckled stoneware","price":38,"cat":"Pottery","badge":"Bestseller","art":"mug","hue":"#c97b5a"},
+    {"name":"Prickly Pear Candle","sub":"8 oz soy · 45-hour burn","price":28,"cat":"Home","art":"candle","hue":"#b56a7d"},
+    {"name":"Turquoise Drop Earrings","sub":"Kingman turquoise · sterling","price":64,"cat":"Jewelry","badge":"Small batch","art":"earrings","hue":"#4f9a94"},
+    {"name":"Desert Bloom Vase","sub":"Matte clay · 8 inches","price":52,"cat":"Pottery","art":"vase","hue":"#a15c48"},
+    {"name":"Mesquite & Sage Candle","sub":"8 oz soy · wood wick","price":28,"cat":"Home","art":"candle","hue":"#7d8c6f"},
+    {"name":"Copper Cuff Bracelet","sub":"Hand-hammered · adjustable","price":46,"cat":"Jewelry","art":"cuff","hue":"#b87333"},
+    {"name":"Everyday Dinner Bowl","sub":"Set of two · cream glaze","price":58,"cat":"Pottery","art":"bowl","hue":"#d9c3a5"},
+    {"name":"Woven Desert Throw","sub":"Cotton blend · 50 × 60 in","price":88,"cat":"Home","badge":"Back in stock","art":"throw","hue":"#c4a484"}
+  ],
+  "story": {
+    "title": "From a garage kiln to Main Street",
+    "paras": [
+      "Cactus & Clay began in 2019 with one secondhand kiln, a folding table at the Mesa farmers market, and a stubborn belief that the things in your home should come from people you could actually meet.",
+      "Today we stock more than forty Arizona makers alongside our own pottery — and the kiln still runs in the back room, where you can watch it work."
+    ],
+    "sig": "— Marisol & June, founders",
+    "values": [
+      {"b":"Made nearby","s":"40+ Arizona makers, paid fairly and named on every tag"},
+      {"b":"Built to keep","s":"Repairs and re-glazing offered for anything we make"},
+      {"b":"Less, but better","s":"Small batches, natural materials, no plastic packaging"}
+    ]
+  },
+  "workshopsTitle": "Come make a mess with us",
+  "workshopsIntro": "Beginner-friendly classes in the studio, all materials included. Leave with something you made — we fire and glaze it for pickup in two weeks.",
+  "workshops": [
+    {"when":"Saturdays · 10 AM","name":"Intro to the Wheel","desc":"Center, pull, and shape your first two pieces with our studio potters.","price":65,"seats":"3 seats left"},
+    {"when":"Fridays · 6 PM","name":"Date Night Clay","desc":"Two wheels, one bottle of something nice, and a pair of mugs to argue over.","price":110,"seats":"For two"},
+    {"when":"First Sunday monthly","name":"Candle Pouring","desc":"Blend your own desert scent and pour two candles to take home.","price":45,"seats":"6 seats left"}
+  ],
+  "testimonials": [
+    {"q":"I came in for a gift and left with a mug I now refuse to drink coffee from anything else. The shop smells like heaven.","name":"Sample review","where":"Downtown Mesa"},
+    {"q":"Booked the wheel class for my mom's birthday — patient teachers, zero pretension, and our bowls actually turned out beautiful.","name":"Sample review","where":"Workshop guest"},
+    {"q":"Every tag tells you who made the piece and where. This is how shopping should feel.","name":"Sample review","where":"Gift buyer"}
+  ],
+  "testimonialsAreSamples": true,
+  "faqs": [
+    {"q":"Do you ship?","a":"Yes — anywhere in the US within two business days, plastic-free packaging. Shipping is free over $75; local pickup at the shop is always free and usually ready same day."},
+    {"q":"Can I return or exchange handmade items?","a":"Within 30 days, yes — even if you just changed your mind. Workshop seats can be rescheduled free up to 48 hours before class."},
+    {"q":"Do you take custom or wholesale orders?","a":"We do custom pottery sets, wedding registries, and wholesale for cafés and hotels. Email us with quantities and timing and we'll send options."},
+    {"q":"Is everything really made in Arizona?","a":"Everything we stock is made by Arizona makers, and each tag names the maker and town. Our own pottery is thrown in the back-room studio."},
+    {"q":"What ages can take workshops?","a":"Wheel classes are 12 and up (under 16 with an adult). Candle pouring is 8 and up. Private group sessions can be arranged for younger makers."}
+  ],
+  "visitTitle": "Find us on Macdonald",
+  "visitIntro": "In the old hardware store building downtown — look for the clay pots in the window and the kiln humming out back.",
+  "newsTitle": "First dibs, once a month",
+  "newsIntro": "Kiln openings, new makers, and workshop seats sell out fast. One letter a month, worth opening."
+};
+/*CONFIG-END*/
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isDemo=SITE.mode==="demo";
+document.title=SITE.company+(isDemo?" — Demo site by Grid Launch Designs":" — Concept redesign by Grid Launch Designs");
+for(const k in SITE.colors)document.documentElement.style.setProperty("--"+k,SITE.colors[k]);
+$("#banner").innerHTML=isDemo
+ ? `Demo site by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — <b>${esc(SITE.company)}</b> is a fictional ${esc(SITE.industry.toLowerCase())}. This is what your website could look like.`
+ : `Concept redesign by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — prepared for <b>${esc(SITE.company)}</b>, not yet launched. Like it? Text <a href="sms:+16233329418">(623) 332-9418</a>.`;
+$("#announce").textContent=SITE.announce||"";
+$("#announce").style.display=SITE.announce?"block":"none";
+$("#logoName").innerHTML=esc(SITE.company).replace(/&amp;/g,"<em>&amp;</em>");
+$("#logoSub").textContent=SITE.tagline;
+$("#burger").onclick=()=>$("#navLinks").classList.toggle("open");
+$$("#navLinks a").forEach(a=>a.onclick=()=>$("#navLinks").classList.remove("open"));
+
+$("#heroEyebrow").textContent=SITE.hero.eyebrow;
+$("#heroHeadline").innerHTML=esc(SITE.hero.headline).replace(/\*([^*]+)\*/g,"<em>$1</em>");
+$("#heroSub").textContent=SITE.hero.sub;
+$("#heroCta").textContent=SITE.hero.cta;
+$("#badgeTitle").textContent=SITE.hero.badgeTitle||"";
+if(!SITE.hero.badgeTitle)document.querySelector(".hero-badge").style.display="none";
+$("#badgeSub").textContent=SITE.hero.badgeSub||"";
+if(!(SITE.stats||[]).length)$("#heroMeta").style.display="none";
+$("#heroMeta").innerHTML=(SITE.stats||[]).map(s=>`<div class="t"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("");
+$("#heroArt").innerHTML=`<svg viewBox="0 0 480 580" role="img" aria-label="Pottery shelf illustration">
+<rect width="480" height="580" fill="#f0e4d3"/>
+<circle cx="240" cy="230" r="150" fill="#e8d5b8"/>
+<g stroke="#a15c48" stroke-width="5"><path d="M70 300h340M70 452h340"/></g>
+<g><path d="M118 300v-64c0-14 12-22 26-22s26 8 26 22v64Z" fill="#c97b5a"/>
+<path d="M170 252c22 2 22 34 0 36" fill="none" stroke="#c97b5a" stroke-width="9"/></g>
+<g><path d="M238 300c-26-34-26-74 0-96 26 22 26 62 0 96Z" fill="#7d8c6f"/>
+<path d="M238 204v-30M238 188c-16-6-24-20-24-36M238 188c16-6 24-20 24-36" stroke="#5c6b50" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+<g><path d="M316 300v-52h64v52Z" fill="#d9a441"/><path d="M316 262h64" stroke="#b9832f" stroke-width="5"/>
+<path d="M348 248v-16" stroke="#33302b" stroke-width="4"/><ellipse cx="348" cy="224" rx="7" ry="12" fill="#e8a04c"/></g>
+<g><path d="M104 452c0-30 26-48 58-48s58 18 58 48Z" fill="#a15c48"/>
+<path d="M104 428h116" stroke="#faf7f2" stroke-width="5" stroke-dasharray="10 8"/></g>
+<g><path d="M262 452v-78c0-16 14-26 30-26s30 10 30 26v78Z" fill="#4f9a94"/>
+<path d="M262 402h60" stroke="#faf7f2" stroke-width="5"/></g>
+<g fill="#b56a7d"><circle cx="386" cy="412" r="17"/><circle cx="412" cy="430" r="13"/><circle cx="366" cy="434" r="12"/></g>
+<g stroke="#5c6b50" stroke-width="6" fill="none" stroke-linecap="round"><path d="M392 452v-30"/></g>
+</svg>`;
+
+/* product art */
+function prodArt(p){
+ const h=p.hue||"#a15c48";
+ const shapes={
+  mug:`<path d="M150 118v96c0 14 12 24 28 24h44c16 0 28-10 28-24v-96Z" fill="${h}"/><path d="M250 140c34 4 34 52 0 56" fill="none" stroke="${h}" stroke-width="13"/><path d="M150 150h100" stroke="#faf7f2" stroke-width="6" stroke-dasharray="12 9"/>`,
+  candle:`<rect x="158" y="122" width="84" height="116" rx="8" fill="${h}"/><rect x="158" y="122" width="84" height="26" rx="8" fill="#faf7f2" opacity=".35"/><path d="M200 122v-20" stroke="#33302b" stroke-width="5"/><ellipse cx="200" cy="88" rx="10" ry="17" fill="#e8a04c"/><circle cx="200" cy="192" r="17" fill="#faf7f2" opacity=".8"/>`,
+  earrings:`<g stroke="#8a8175" stroke-width="5" fill="none"><path d="M162 84v44M238 84v44"/></g><path d="M162 128c-20 26-20 58 0 84 20-26 20-58 0-84Z" fill="${h}"/><path d="M238 128c-20 26-20 58 0 84 20-26 20-58 0-84Z" fill="${h}"/><circle cx="162" cy="84" r="8" fill="#d9a441"/><circle cx="238" cy="84" r="8" fill="#d9a441"/>`,
+  vase:`<path d="M178 84h44l8 44c26 20 34 52 22 84-8 22-28 34-52 34s-44-12-52-34c-12-32-4-64 22-84Z" fill="${h}"/><path d="M200 84V52M200 66c-20-6-30-22-30-40M200 66c20-6 30-22 30-40" stroke="#5c6b50" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+  cuff:`<path d="M118 196a86 86 0 0 1 164 0" fill="none" stroke="${h}" stroke-width="26"/><path d="M118 196a86 86 0 0 1 164 0" fill="none" stroke="#faf7f2" stroke-width="4" stroke-dasharray="4 14"/><circle cx="200" cy="104" r="15" fill="#4f9a94"/>`,
+  bowl:`<path d="M104 140h192c0 56-40 96-96 96s-96-40-96-96Z" fill="${h}"/><ellipse cx="200" cy="140" rx="96" ry="17" fill="#faf7f2"/><ellipse cx="200" cy="140" rx="70" ry="11" fill="${h}" opacity=".45"/><path d="M160 244h80" stroke="${h}" stroke-width="9" stroke-linecap="round"/>`,
+  throw:`<rect x="112" y="92" width="176" height="150" rx="8" fill="${h}"/><g stroke="#faf7f2" stroke-width="7" opacity=".75"><path d="M112 132h176M112 172h176M112 212h176"/></g><g stroke="${h}" stroke-width="5" stroke-linecap="round"><path d="M132 242v22M172 242v22M212 242v22M252 242v22"/></g>`
+ };
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="${esc(p.name)} illustration">
+ <rect width="400" height="300" fill="#f4ede1"/><circle cx="200" cy="158" r="104" fill="#ecdfc9"/>
+ ${shapes[p.art]||shapes.vase}</svg>`;
+}
+const COL_SCENES={
+ pottery:['#f0e4d3','#a15c48','M120 168v-58c0-13 11-21 24-21s24 8 24 21v58Z M238 168c-22-30-22-64 0-84 22 20 22 54 0 84Z M60 182h280'],
+ candle:['#f6ead9','#b56a7d','M168 182V96h64v86Z M200 96V76 M84 182h232 M104 182v-44h40v44M256 182v-44h40v44'],
+ jewelry:['#e9efe6','#4f9a94','M150 62v40M250 62v40 M150 102c-18 24-18 52 0 76 18-24 18-52 0-76Z M250 102c-18 24-18 52 0 76 18-24 18-52 0-76Z']};
+function colScene(key){
+ const [bg,fg,path]=COL_SCENES[key]||COL_SCENES.pottery;
+ return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="${bg}"/>
+ <circle cx="200" cy="128" r="88" fill="#fff" opacity=".45"/>
+ <g fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></g></svg>`;
+}
+$("#colTitle").textContent=SITE.collectionsTitle;
+$("#colIntro").textContent=SITE.collectionsIntro;
+$("#colGrid").innerHTML=SITE.collections.map(c=>`<button class="col-card reveal" data-cat="${esc(c.cat)}">
+<div class="scene">${colScene(c.scene)}</div>
+<div class="body"><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><div class="go">Shop ${esc(c.name)} →</div></div></button>`).join("");
+
+/* shop + cart */
+$("#shopTitle").textContent=SITE.shopTitle;
+$("#shopIntro").textContent=SITE.shopIntro;
+$("#shopNote").textContent=SITE.shopNote||"";
+const cats=["All",...new Set(SITE.products.map(p=>p.cat))];
+$("#shopTabs").innerHTML=cats.map((c,i)=>`<button class="tab${i===0?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+const cart=new Map();
+function renderProducts(cat){
+ $("#prodGrid").innerHTML=SITE.products.map((p,i)=>({p,i})).filter(({p})=>cat==="All"||p.cat===cat).map(({p,i})=>`
+ <article class="prod"><div class="ph">${prodArt(p)}${p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}</div>
+ <h3>${esc(p.name)}</h3><div class="sub">${esc(p.sub)}</div>
+ <div class="row"><span class="price">$${p.price}</span>
+ <button class="add" data-add="${i}">${cart.has(i)?"In bag ✓":"Add to bag"}</button></div></article>`).join("");
+ $$("[data-add]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.add;
+  cart.set(i,(cart.get(i)||0)+1);
+  b.textContent="In bag ✓";b.classList.add("added");
+  renderCart();openCart();
+ });
+}
+renderProducts("All");
+function setCat(cat){
+ $$("#shopTabs .tab").forEach(x=>x.classList.toggle("on",x.dataset.cat===cat));
+ renderProducts(cat);
+}
+$$("#shopTabs .tab").forEach(b=>b.onclick=()=>setCat(b.dataset.cat));
+$$(".col-card").forEach(c=>c.onclick=()=>{setCat(c.dataset.cat);document.getElementById("shop").scrollIntoView({behavior:"smooth"});});
+
+function cartTotals(){
+ let n=0,total=0;
+ cart.forEach((q,i)=>{n+=q;total+=q*SITE.products[i].price;});
+ return {n,total};
+}
+function renderCart(){
+ const {n,total}=cartTotals();
+ $("#cartCount").textContent=n;
+ $("#cartTotal").textContent="$"+total.toLocaleString();
+ const over=SITE.freeShipOver||75;
+ $("#shipFill").style.width=Math.min(100,total/over*100)+"%";
+ $("#shipMsg").innerHTML=total>=over
+  ?"🎉 You've unlocked <b>free shipping</b>."
+  :`Add <b>$${over-total}</b> more for free shipping (pickup is always free).`;
+ if(!cart.size){
+  $("#cartItems").innerHTML=`<div class="cart-empty"><p style="font-family:Georgia,serif;font-size:21px;color:var(--ink)">Your bag is empty</p><p>Beautiful things are waiting on the shelves.</p></div>`;
+  return;
+ }
+ $("#cartItems").innerHTML=[...cart.entries()].map(([i,q])=>{
+  const p=SITE.products[i];
+  return `<div class="cart-row"><div class="thumb">${prodArt(p)}</div>
+  <div><h4>${esc(p.name)}</h4><div class="sub">${esc(p.sub)}</div>
+  <div class="qty"><button data-dec="${i}">−</button><b>${q}</b><button data-inc="${i}">+</button></div></div>
+  <div class="line-price">$${(p.price*q).toLocaleString()}</div></div>`;
+ }).join("");
+ $$("[data-inc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.inc;cart.set(i,cart.get(i)+1);renderCart();});
+ $$("[data-dec]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;const q=cart.get(i)-1;q<=0?cart.delete(i):cart.set(i,q);renderCart();renderProducts($$("#shopTabs .tab.on")[0]?.dataset.cat||"All");});
+}
+renderCart();
+function openCart(){$("#drawer").classList.add("on");$("#scrim").classList.add("on");}
+function closeCart(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on");}
+$("#cartOpen").onclick=openCart;
+$("#cartClose").onclick=closeCart;
+$("#scrim").onclick=closeCart;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+$("#checkoutBtn").onclick=()=>{
+ const ok=$("#checkoutOk");ok.style.display="block";
+ const {n,total}=cartTotals();
+ if(!n){ok.textContent="Your bag is empty — add something beautiful first.";return;}
+ ok.innerHTML=isDemo
+  ?`✓ ${n} item${n>1?"s":""}, $${total.toLocaleString()} — that's exactly how checkout would feel. (Demo shop: no payment taken, nothing ships.)`
+  :`✓ ${n} item${n>1?"s":""}, $${total.toLocaleString()}. On the launched site this continues to secure checkout with pickup and shipping options.`;
+};
+
+/* story */
+$("#storyArt").innerHTML=`<svg viewBox="0 0 560 440" role="img" aria-label="Potter at the wheel illustration">
+<rect width="560" height="440" fill="#f4ede1"/>
+<circle cx="452" cy="86" r="46" fill="#e8d5b8"/>
+<g stroke="#a15c48" stroke-width="5"><path d="M56 150h180M56 240h120"/></g>
+<g><path d="M84 150v-40c0-10 9-16 19-16s19 6 19 16v40Z" fill="#c97b5a"/>
+<path d="M160 150c-16-22-16-46 0-62 16 16 16 40 0 62Z" fill="#7d8c6f"/>
+<path d="M84 240c0-20 17-32 40-32s40 12 40 32Z" fill="#d9a441"/></g>
+<g><ellipse cx="356" cy="330" rx="104" ry="24" fill="#3c3833"/>
+<rect x="332" y="330" width="48" height="66" fill="#57524b"/>
+<path d="M306 330c-8-52 10-92 50-92s58 40 50 92Z" fill="#a15c48"/>
+<path d="M322 282h68" stroke="#faf7f2" stroke-width="6" stroke-dasharray="11 9"/></g>
+<g stroke="#8a5a44" stroke-width="13" fill="none" stroke-linecap="round">
+<path d="M252 268q34 26 62 34"/><path d="M452 258q-30 30-52 44"/></g>
+<g><circle cx="238" cy="252" r="24" fill="#c98d64"/>
+<path d="M214 244a24 24 0 0 1 48 0Z" fill="#3c3833"/>
+<path d="M238 276v74" stroke="#7d8c6f" stroke-width="30" stroke-linecap="round"/></g>
+<g><circle cx="466" cy="240" r="24" fill="#8a5a44"/>
+<path d="M442 232a24 24 0 0 1 48 0Z" fill="#1f1c19"/>
+<path d="M466 264v82" stroke="#a15c48" stroke-width="30" stroke-linecap="round"/></g>
+<rect x="0" y="396" width="560" height="44" fill="#e8d5b8"/>
+</svg>`;
+$("#storyTitle").textContent=SITE.story.title;
+$("#storyParas").innerHTML=SITE.story.paras.map(p=>`<p>${esc(p)}</p>`).join("");
+$("#storySig").textContent=SITE.story.sig||"";
+$("#values").innerHTML=(SITE.story.values||[]).map(v=>`<div><b>${esc(v.b)}</b><span>${esc(v.s)}</span></div>`).join("");
+
+/* workshops */
+$("#wsTitle").textContent=SITE.workshopsTitle;
+$("#wsIntro").textContent=SITE.workshopsIntro;
+$("#wsGrid").innerHTML=SITE.workshops.map((w,i)=>`<article class="ws reveal">
+<div class="when">${esc(w.when)}</div><h3>${esc(w.name)}</h3><p>${esc(w.desc)}</p>
+<div class="meta"><span class="price">$${w.price}</span><span class="seats">${esc(w.seats)}</span></div>
+<button data-ws="${i}">Reserve a seat</button></article>`).join("");
+$$("[data-ws]").forEach(b=>b.onclick=()=>{
+ b.textContent=isDemo?"Seat noted ✓ (demo)":"Seat noted ✓";
+ b.classList.add("booked");b.disabled=true;
+});
+
+/* testimonials */
+let ti=0;
+function showT(){const t=SITE.testimonials[ti];if(!t)return;
+ $("#tQuote").textContent="“"+t.q+"”";$("#tWho").textContent=t.name;$("#tWhere").textContent=t.where||"";}
+if(SITE.testimonials&&SITE.testimonials.length){
+ showT();
+ $("#tPrev").onclick=()=>{ti=(ti-1+SITE.testimonials.length)%SITE.testimonials.length;showT();};
+ $("#tNext").onclick=()=>{ti=(ti+1)%SITE.testimonials.length;showT();};
+ setInterval(()=>{ti=(ti+1)%SITE.testimonials.length;showT();},7000);
+ $("#tNote").textContent=SITE.testimonialsAreSamples?"Sample reviews shown for this fictional demo brand — a real build carries your actual customer reviews, added only with permission.":"";
+}else{$("#testiSec").style.display="none";}
+
+/* faq */
+$("#faqList").innerHTML=SITE.faqs.map(f=>`<div class="qa"><button>${esc(f.q)}<span class="plus">+</span></button><div class="a"><p>${esc(f.a)}</p></div></div>`).join("");
+$$(".qa button").forEach(b=>b.onclick=()=>{
+ const qa=b.parentElement,was=qa.classList.contains("open");
+ $$(".qa").forEach(x=>x.classList.remove("open"));
+ if(!was)qa.classList.add("open");
+});
+
+/* visit + newsletter */
+$("#visitTitle").textContent=SITE.visitTitle;
+$("#visitIntro").textContent=SITE.visitIntro;
+$("#cinfo").innerHTML=`
+ <div><b>Address</b><span>${esc(SITE.address)}</span></div>
+ <div><b>Call or text</b><a href="${SITE.phoneHref}">${esc(SITE.phoneDisplay)}</a></div>
+ ${SITE.email?`<div><b>Email</b><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></div>`:""}
+ <div><b>Hours</b><span>${SITE.hours.map(h=>esc(h.d)+": "+esc(h.h)).join("<br>")}</span></div>`;
+$("#newsTitle").textContent=SITE.newsTitle;
+$("#newsIntro").textContent=SITE.newsIntro;
+$("#newsNote").textContent=isDemo?"Demo form — no email is stored or sent anywhere.":"Concept form — on launch, this joins the shop's mailing list.";
+$("#newsForm").onsubmit=e=>{
+ e.preventDefault();
+ const ok=$("#newsOk");ok.style.display="block";
+ ok.textContent=isDemo
+  ?"✓ You're on the list — well, you would be. This demo stores nothing, but your real shop's list would grow exactly like this."
+  :"✓ Welcome to the list. On the launched site this confirms by email.";
+};
+$("#footName").textContent=SITE.company;
+$("#footLine").textContent=SITE.tagline+" · "+SITE.address+" · "+SITE.phoneDisplay;
+$("#footCredit").innerHTML=isDemo
+ ?`Demo website by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> · Fictional business — no real orders taken here.`
+ :`Concept redesign by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — not yet launched. Text (623) 332-9418.`;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
