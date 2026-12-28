@@ -1,38 +1,722 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Valley Shine Co. — Demo site by Grid Launch Designs</title>
-<meta name="description" content="Demo Local Services website by Grid Launch Designs. Fictional business, built to show what your site could look like.">
+<meta name="description" content="Local services website concept by Grid Launch Designs.">
 <style>
-*{margin:0;box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;color:#17202a;line-height:1.6}
-.demo-bar{background:#0a1010;color:#c6ff3d;text-align:center;padding:10px 16px;font-size:14px}
-.demo-bar a{color:#fff}
-header{background:#0c1220;color:#fff;padding:18px 6vw;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:22px}nav a{color:#e5e7eb;text-decoration:none;margin-left:20px}
-.call{background:#1d4ed8;color:#fff!important;padding:11px 18px;border-radius:8px;font-weight:800}
-.hero{background:#0c1220;color:#fff;padding:64px 6vw}
-.eyebrow{color:#1d4ed8;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;filter:brightness(1.7)}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:14px 0;max-width:760px}
-.hero p{font-size:19px;color:#d6dde3;max-width:620px}
-.btn{display:inline-block;margin-top:26px;background:#1d4ed8;color:#fff;padding:15px 26px;border-radius:8px;font-weight:800;text-decoration:none}
-section{padding:56px 6vw}h2{font-size:32px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{border:1px solid #e2e8f0;border-radius:12px;padding:24px}.card h3{margin-bottom:8px}
-.alt{background:#f6f8f9}
-form{max-width:560px;display:grid;gap:12px}input,textarea{padding:14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;width:100%}
-button{background:#1d4ed8;color:#fff;border:0;padding:15px;border-radius:8px;font-weight:800;font-size:16px;cursor:pointer}
-footer{background:#0c1220;color:#cbd5e1;padding:34px 6vw;font-size:14px}
-@media(max-width:640px){nav a{margin-left:12px}.hero{padding:44px 6vw}}
-</style></head><body>
-<div class="demo-bar">Demo site by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — Valley Shine Co. is a fictional Local Services business. This is what your website could look like.</div>
-<header><div class="logo">Valley Shine Co.</div><nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="call" href="tel:+14805550142">Call (480) 555-0142</a></nav></header>
-<div class="hero"><div class="eyebrow">Local Services · East Valley, Arizona</div><h1>Built for “near me” searches and repeat bookings.</h1><p>House cleaning and yard care across Mesa, Gilbert, and Chandler.</p><a class="btn" href="#contact">Get a quote</a></div>
-<section id="services"><h2>What we do</h2><div class="grid"><article class="card"><h3>Recurring Cleaning</h3><p>Weekly and biweekly cleans with the same trusted team each visit.</p></article><article class="card"><h3>Deep Cleans</h3><p>Move-in, move-out, and seasonal resets, quoted flat up front.</p></article><article class="card"><h3>Yard Care</h3><p>Mowing, trimming, and cleanup on a schedule you set.</p></article></div></section>
-<section id="about" class="alt"><h2>About Valley Shine Co.</h2><p style="max-width:720px">Valley Shine Co. is a fictional demo service business created by Grid Launch Designs to show how a local-services website can present coverage, pricing cues, and booking.</p>
-<p style="max-width:720px;margin-top:14px">On a real build, this section carries your story, your service area, and your proof — photos of real work and reviews from real customers, added only with permission.</p></section>
-<section id="contact"><h2>Request a quote</h2>
-<p style="margin-bottom:18px">Prefer to talk? <a href="tel:+14805550142">Call (480) 555-0142</a> (demo number).</p>
-<form action="https://gridlaunchdesigns.com/#contact" method="get">
-<input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" type="tel">
-<textarea name="details" rows="4" placeholder="Tell us about the job"></textarea>
-<button type="submit">Send request (demo — goes to Grid Launch Designs)</button></form></section>
-<footer>Valley Shine Co. · Demo website by <a href="https://gridlaunchdesigns.com" style="color:#c6ff3d">Grid Launch Designs</a> · Fictional business — no real services offered here.</footer>
-</body></html>
+:root{--primary:#0e7c86;--accent:#f4b942;--ink:#17323a;--paper:#f6fbfb;--mut:#5d747c;--line:#d9e8ea;--deep:#0c2b33}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;overflow-x:hidden}
+svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{padding-left:22px!important;padding-right:22px!important;max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-weight:800;letter-spacing:-.01em}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:800;color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--primary);color:#fff;font-weight:800;text-decoration:none;padding:15px 29px;border-radius:999px;border:2px solid var(--primary);cursor:pointer;font-size:16px;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,124,134,.32)}
+.btn.sun{background:var(--accent);border-color:var(--accent);color:#17323a}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#b9d2d6}
+.btn.ghost:hover{border-color:var(--primary);box-shadow:none}
+.banner{background:#0a1010;color:#e8f5d8;text-align:center;padding:9px 16px;font-size:13.5px;position:relative;z-index:60}
+.banner b{color:#c6ff3d}.banner a{color:#fff;font-weight:700}
+header{position:sticky;top:0;z-index:50;background:rgba(246,251,251,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:46px;height:46px;background:linear-gradient(140deg,var(--primary),#12a3b0);border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.logo-name{font-weight:900;font-size:21px;line-height:1.05}
+.logo-sub{font-size:10.5px;letter-spacing:.24em;color:var(--primary);text-transform:uppercase;font-weight:800}
+nav.links{display:flex;gap:27px;align-items:center}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+nav.links a:hover{color:var(--primary)}
+.book-btn{background:var(--accent);color:#17323a!important;padding:11px 22px;border-radius:999px;font-weight:900!important}
+.burger{display:none;background:none;border:0;color:var(--ink);font-size:28px;cursor:pointer;line-height:1}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#e3f2f3,var(--paper))}
+.hero::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(244,185,66,.4),transparent 65%);top:-220px;right:-140px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:72px 0 84px}
+.hero h1{font-size:clamp(42px,6.2vw,72px);line-height:1.02;margin:16px 0 18px}
+.hero h1 .hl{color:var(--primary);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:12px;background:rgba(244,185,66,.55);z-index:-1;border-radius:3px}
+.hero p.lede{font-size:19px;color:var(--mut);max-width:540px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-checks{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-weight:700;font-size:14.5px}
+.hero-checks span::before{content:"✓ ";color:var(--primary);font-weight:900}
+.hero-art{position:relative}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 30px 60px rgba(23,50,58,.16)}
+.hero-badge{position:absolute;left:-14px;bottom:30px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 18px 38px rgba(23,50,58,.18);display:flex;gap:12px;align-items:center;max-width:280px}
+.hero-badge .stars{color:var(--accent);font-size:17px;letter-spacing:2px}
+.hero-badge b{font-size:14.5px;display:block;line-height:1.25}
+.hero-badge span{font-size:12.5px;color:var(--mut)}
+section{padding:84px 0}
+.sec-head{max-width:720px;margin:0 auto 46px;text-align:center}
+.sec-head h2{font-size:clamp(33px,4.8vw,50px);line-height:1.06;margin:13px 0}
+.sec-head p{color:var(--mut);font-size:17.5px}
+/* services + pricing toggle */
+.toggle{display:flex;justify-content:center;margin-bottom:40px}
+.toggle .pill{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px;display:flex;gap:5px}
+.toggle button{border:0;background:transparent;padding:11px 24px;border-radius:999px;font-weight:800;cursor:pointer;font-size:15px;color:var(--mut)}
+.toggle button.on{background:var(--primary);color:#fff}
+.toggle .save{color:var(--primary);font-size:12.5px}
+.toggle button.on .save{color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:30px 27px;transition:.25s;position:relative}
+.svc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(23,50,58,.13);border-color:#a9ccd1}
+.svc.pop{border-color:var(--primary);box-shadow:0 18px 40px rgba(14,124,134,.16)}
+.svc .pop-tag{position:absolute;top:-14px;left:26px;background:var(--accent);color:#17323a;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:999px}
+.svc .ic{width:56px;height:56px;border-radius:16px;background:#e3f2f3;display:grid;place-items:center;margin-bottom:18px}
+.svc h3{font-size:22px;margin-bottom:8px}
+.svc p{color:var(--mut);font-size:15px}
+.svc ul{list-style:none;margin-top:15px}
+.svc li{font-size:14.5px;padding:5px 0 5px 26px;position:relative;font-weight:600}
+.svc li::before{content:"✓";position:absolute;left:2px;color:var(--primary);font-weight:900}
+.svc .price-row{display:flex;align-items:baseline;gap:8px;margin-top:20px}
+.svc .price{font-size:31px;font-weight:900;color:var(--primary)}
+.svc .per{color:var(--mut);font-size:13.5px;font-weight:700}
+.svc .was{color:var(--mut);text-decoration:line-through;font-weight:700}
+.svc button{margin-top:16px;width:100%;background:var(--paper);border:2px solid var(--primary);color:var(--primary);padding:13px;border-radius:999px;font-weight:900;cursor:pointer;font-size:15px;transition:.2s}
+.svc button:hover{background:var(--primary);color:#fff}
+/* before after */
+.ba-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ba-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:center}
+.ba-grid h2{font-size:clamp(33px,4.6vw,48px);line-height:1.06;margin:13px 0 16px}
+.ba-grid p{color:var(--mut);font-size:17px;margin-bottom:15px}
+.ba-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.ba-stats .t{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.ba-stats b{display:block;font-size:26px;color:var(--primary)}
+.ba-stats span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.ba{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 28px 56px rgba(23,50,58,.2);user-select:none;touch-action:none}
+.ba svg{width:100%;height:auto}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%);box-shadow:0 0 18px rgba(0,0,0,.35);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;color:var(--primary);box-shadow:0 8px 22px rgba(0,0,0,.3);pointer-events:none}
+.ba .lbl{position:absolute;top:15px;background:rgba(12,43,51,.8);color:#fff;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding:5px 13px;border-radius:999px;pointer-events:none}
+.ba .lbl.l{left:15px}.ba .lbl.r{right:15px}
+.ba-hint{text-align:center;color:var(--mut);font-size:13.5px;margin-top:14px;font-weight:600}
+/* checklist */
+.check-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.room{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:27px 24px}
+.room h3{font-size:20px;margin-bottom:13px;display:flex;align-items:center;gap:10px}
+.room ul{list-style:none}
+.room li{padding:6px 0 6px 27px;position:relative;color:var(--mut);font-size:14.5px;font-weight:600}
+.room li::before{content:"✓";position:absolute;left:2px;color:var(--primary);font-weight:900}
+/* booking */
+.book-sec{background:linear-gradient(160deg,#0e4a53,var(--deep));color:#eaf4f5}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:start}
+.book-sec .eyebrow{color:var(--accent)}
+.book-grid h2{font-size:clamp(33px,4.6vw,48px);line-height:1.06;margin:13px 0 16px;color:#fff}
+.book-grid .lede{color:#b9d2d6;font-size:17px}
+.steps-list{margin-top:32px;display:grid;gap:20px}
+.steps-list div{display:flex;gap:16px;align-items:flex-start}
+.steps-list .n{width:38px;height:38px;border-radius:50%;background:rgba(244,185,66,.18);border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:900;flex:none}
+.steps-list b{display:block;color:#fff}
+.steps-list span{color:#b9d2d6;font-size:14.5px}
+.book-card{background:#fff;color:var(--ink);border-radius:18px;padding:34px;box-shadow:0 34px 64px rgba(0,0,0,.35)}
+.progress{display:flex;gap:7px;margin-bottom:26px}
+.progress i{flex:1;height:6px;border-radius:3px;background:var(--line);transition:.3s}
+.progress i.on{background:var(--primary)}
+.book-card h3{font-size:25px;margin-bottom:5px}
+.book-card .sub{color:var(--mut);font-size:14.5px;margin-bottom:22px}
+.book-step{display:none}
+.book-step.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:13px;padding:17px;text-align:left;cursor:pointer;font:inherit;transition:.2s}
+.opt:hover{border-color:#a9ccd1}
+.opt.on{border-color:var(--primary);background:#eaf5f6}
+.opt b{display:block;font-size:16.5px}
+.opt span{color:var(--mut);font-size:13.5px}
+.opt .pr{color:var(--primary);font-weight:900}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{background:#fff;border:1.5px solid var(--line);padding:10px 15px;border-radius:999px;font-weight:700;cursor:pointer;font-size:14.5px}
+.seg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.seg button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.book-card label{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--primary);display:block;margin:20px 0 9px}
+.book-card input[type=date],.book-card input[type=text],.book-card input[type=tel]{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.extras{display:grid;gap:10px}
+.extra{display:flex;align-items:center;gap:13px;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font-weight:600}
+.extra input{width:19px;height:19px;accent-color:var(--primary)}
+.extra .pr{margin-left:auto;color:var(--primary);font-weight:900}
+.summary{background:#eaf5f6;border:1.5px dashed #a9ccd1;border-radius:13px;padding:20px;margin-top:22px}
+.summary .row{display:flex;justify-content:space-between;padding:5px 0;font-size:15px}
+.summary .total{border-top:1px solid #c4dde0;margin-top:9px;padding-top:13px;font-size:19px;font-weight:900}
+.summary .total b{color:var(--primary);font-size:25px}
+.book-nav{display:flex;gap:12px;margin-top:26px}
+.book-nav .btn{flex:1;justify-content:center}
+.book-ok{display:none;background:#e9f6ec;border:1.5px solid #3d9e57;color:#17452a;border-radius:12px;padding:19px;font-weight:600;margin-top:20px}
+/* area + testimonials + faq */
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;max-width:820px;margin:0 auto}
+.chip{background:#fff;border:1.5px solid var(--line);padding:9px 17px;border-radius:999px;font-weight:700;font-size:14.5px}
+.testi{background:#eaf3f4}
+.tcard{background:#fff;border-radius:18px;padding:42px 38px;border:1px solid var(--line);max-width:820px;margin:0 auto;text-align:center;box-shadow:0 18px 40px rgba(23,50,58,.09)}
+.stars{color:var(--accent);font-size:22px;letter-spacing:4px}
+.tcard blockquote{font-size:clamp(20px,2.7vw,25px);line-height:1.5;margin:17px 0;font-weight:600}
+.tcard .who{font-weight:900;text-transform:uppercase;letter-spacing:.07em;font-size:14px}
+.tcard .where{color:var(--mut);font-size:14px}
+.tnav{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.tnav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--primary);background:#fff;font-size:19px;cursor:pointer;font-weight:900;color:var(--primary)}
+.tnav button:hover{background:var(--primary);color:#fff}
+.sample-note{text-align:center;color:var(--mut);font-size:13px;margin-top:16px}
+.faq{max-width:820px;margin:0 auto}
+.qa{border:1.5px solid var(--line);background:#fff;border-radius:13px;margin-bottom:12px;overflow:hidden}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:20px 24px;font-size:17px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:inherit}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.qa .a p{padding:0 24px 22px;color:var(--mut)}
+.qa.open .a{max-height:270px}
+.qa .plus{color:var(--primary);font-size:24px;line-height:1;transition:.3s}
+.qa.open .plus{transform:rotate(45deg)}
+/* contact */
+.contact{background:var(--deep);color:#dcebee}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.contact .eyebrow{color:var(--accent)}
+.contact h2{font-size:clamp(33px,4.6vw,48px);line-height:1.06;margin:13px 0 16px;color:#fff}
+.contact p{color:#aec6cb;font-size:17px}
+.cinfo{margin-top:29px;display:grid;gap:17px}
+.cinfo b{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--accent)}
+.cinfo span,.cinfo a{font-size:18px;font-weight:700;text-decoration:none}
+form.quote{background:#fff;color:var(--ink);border-radius:18px;padding:34px;display:grid;gap:14px}
+form.quote h3{font-size:25px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.quote input,form.quote select,form.quote textarea{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15.5px;background:#fff}
+form.quote input:focus,form.quote select:focus,form.quote textarea:focus{outline:2px solid var(--primary);border-color:transparent}
+.form-ok{display:none;background:#e9f6ec;border:1.5px solid #3d9e57;color:#17452a;border-radius:10px;padding:17px;font-weight:700}
+footer{background:#082027;color:#8fa9ae;padding:52px 0 110px;font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{color:#dcebee}
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--deep);padding:10px 14px;gap:10px}
+.mobile-bar a{flex:1;text-align:center;text-decoration:none;font-weight:900;padding:14px;border-radius:999px}
+.mobile-bar .c1{background:var(--accent);color:#17323a}
+.mobile-bar .c2{background:#fff;color:var(--ink)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){
+ .hero-grid,.ba-grid,.book-grid,.contact-grid{grid-template-columns:1fr}
+ .grid3{grid-template-columns:1fr 1fr}
+ .check-grid{grid-template-columns:1fr 1fr}
+ nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:18px 22px;gap:16px;border-bottom:1px solid var(--line)}
+ nav.links.open{display:flex}
+ .burger{display:block}
+ .hero-badge{left:8px}
+}
+@media(max-width:620px){
+ section{padding:58px 0}
+ .grid3,.check-grid,.opt-grid,.frow{grid-template-columns:1fr}
+ .mobile-bar{display:flex}
+ .hero-grid{padding:46px 0 58px}
+ .book-card{padding:26px 20px}
+}
+</style>
+</head>
+<body>
+<div class="banner" id="banner"></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><span class="logo-mark" id="logoMark">VS</span><span><span class="logo-name" id="logoName"></span><br><span class="logo-sub" id="logoSub"></span></span></a>
+ <button class="burger" id="burger" aria-label="Menu">☰</button>
+ <nav class="links" id="navLinks">
+  <a href="#services">Services</a><a href="#checklist">Checklist</a><a href="#area">Service Area</a><a href="#faq">FAQ</a>
+  <a class="book-btn" href="#book">Book online</a>
+ </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap hero-grid">
+ <div>
+  <div class="eyebrow" id="heroEyebrow"></div>
+  <h1 id="heroHeadline"></h1>
+  <p class="lede" id="heroSub"></p>
+  <div class="hero-ctas">
+   <a class="btn sun" href="#book" id="heroCta"></a>
+   <a class="btn ghost" id="heroCall" href="#contact">Call us</a>
+  </div>
+  <div class="hero-checks" id="heroChecks"></div>
+ </div>
+ <div class="hero-art">
+  <div class="hero-card" id="heroArt"></div>
+  <div class="hero-badge"><span><span class="stars">★★★★★</span><b id="badgeTitle"></b><span id="badgeSub"></span></span></div>
+ </div>
+</div></div>
+
+<section id="services"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Services &amp; honest pricing</div><h2 id="svcTitle"></h2><p id="svcIntro"></p></div>
+ <div class="toggle reveal"><div class="pill">
+  <button id="tgOnce" class="on">One-time</button>
+  <button id="tgRecur">Recurring <span class="save">save 20%</span></button>
+ </div></div>
+ <div class="grid3" id="svcGrid"></div>
+</div></section>
+
+<section class="ba-sec"><div class="wrap ba-grid">
+ <div class="reveal">
+  <div class="eyebrow">See the difference</div>
+  <h2 id="baTitle"></h2>
+  <p id="baIntro"></p>
+  <div class="ba-stats" id="baStats"></div>
+ </div>
+ <div class="reveal">
+  <div class="ba" id="baBox">
+   <div id="baBefore"></div>
+   <div class="after" id="baAfter"></div>
+   <span class="lbl l">Before</span><span class="lbl r">After</span>
+   <div class="handle" id="baHandle"></div>
+   <div class="knob" id="baKnob">⇔</div>
+  </div>
+  <p class="ba-hint">Drag the handle to compare</p>
+ </div>
+</div></section>
+
+<section id="checklist"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">No guesswork</div><h2 id="checkTitle"></h2><p id="checkIntro"></p></div>
+ <div class="check-grid" id="checkGrid"></div>
+</div></section>
+
+<section class="book-sec" id="book"><div class="wrap book-grid">
+ <div class="reveal">
+  <div class="eyebrow">Book in 60 seconds</div>
+  <h2 id="bookTitle"></h2>
+  <p class="lede" id="bookIntro"></p>
+  <div class="steps-list">
+   <div><span class="n">1</span><span><b>Pick your service</b><span>Flat pricing by home size — no in-home estimates, no surprises.</span></span></div>
+   <div><span class="n">2</span><span><b>Choose a day &amp; time</b><span>Real availability, text reminders, free rescheduling up to 24 hours before.</span></span></div>
+   <div><span class="n">3</span><span><b>Come home to clean</b><span>Background-checked pros, supplies included, happiness guaranteed.</span></span></div>
+  </div>
+ </div>
+ <div class="book-card reveal">
+  <div class="progress" id="bookProgress"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <div class="book-step on" data-step="0">
+   <h3>What do you need?</h3><p class="sub">Choose a service to see flat pricing.</p>
+   <div class="opt-grid" id="bookServices"></div>
+  </div>
+
+  <div class="book-step" data-step="1">
+   <h3>How big is your home?</h3><p class="sub">Pricing scales with size — pick the closest fit.</p>
+   <div class="opt-grid" id="bookSizes"></div>
+   <label>How often?</label>
+   <div class="seg" id="bookFreq"></div>
+   <label>Add extras</label>
+   <div class="extras" id="bookExtras"></div>
+  </div>
+
+  <div class="book-step" data-step="2">
+   <h3>When works for you?</h3><p class="sub">Greyed-out times are already booked.</p>
+   <label>Date</label>
+   <input type="date" id="bookDate">
+   <label>Arrival window</label>
+   <div class="seg" id="bookTimes"></div>
+  </div>
+
+  <div class="book-step" data-step="3">
+   <h3>Almost done</h3><p class="sub">Where should we send your confirmation and reminders?</p>
+   <div class="frow">
+    <input type="text" id="bookName" placeholder="Your name">
+    <input type="tel" id="bookPhone" placeholder="Mobile phone">
+   </div>
+   <div class="summary" id="bookSummary"></div>
+   <div class="book-ok" id="bookOk"></div>
+  </div>
+
+  <div class="book-nav">
+   <button class="btn ghost" id="bookBack" style="display:none">← Back</button>
+   <button class="btn" id="bookNext">Continue →</button>
+  </div>
+  <p style="font-size:13px;color:var(--mut);text-align:center;margin-top:14px" id="bookNote"></p>
+ </div>
+</div></section>
+
+<section id="area"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Where we shine</div><h2 id="areaTitle"></h2><p id="areaIntro"></p></div>
+ <div class="chips reveal" id="areaChips"></div>
+</div></section>
+
+<section class="testi" id="testiSec"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Neighbors talking</div><h2>Loved across the Valley</h2></div>
+ <div class="tcard reveal">
+  <div class="stars">★★★★★</div>
+  <blockquote id="tQuote"></blockquote>
+  <div class="who" id="tWho"></div><div class="where" id="tWhere"></div>
+ </div>
+ <div class="tnav"><button id="tPrev" aria-label="Previous">←</button><button id="tNext" aria-label="Next">→</button></div>
+ <p class="sample-note" id="tNote"></p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Before you book</div><h2>Straight answers</h2></div>
+ <div class="faq" id="faqList"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap contact-grid">
+ <div class="reveal">
+  <div class="eyebrow">Talk to a human</div>
+  <h2 id="contactTitle"></h2>
+  <p id="contactIntro"></p>
+  <div class="cinfo" id="cinfo"></div>
+ </div>
+ <form class="quote reveal" id="quoteForm">
+  <h3>Request a callback</h3>
+  <div class="frow">
+   <input name="name" placeholder="Your name *" required>
+   <input name="phone" placeholder="Phone *" type="tel" required>
+  </div>
+  <select name="service" id="formService"></select>
+  <textarea name="details" rows="3" placeholder="Anything we should know? Pets, gate codes, priorities…"></textarea>
+  <div class="form-ok" id="formOk"></div>
+  <button class="btn" type="submit" style="justify-content:center">Request my callback</button>
+  <p style="font-size:13px;color:var(--mut);text-align:center" id="formNote"></p>
+ </form>
+</div></section>
+
+<footer><div class="wrap foot">
+ <div><b style="color:#fff" id="footName"></b><br><span id="footLine"></span></div>
+ <div id="footCredit"></div>
+</div></footer>
+<div class="mobile-bar"><a class="c1" href="#book">Book online</a><a class="c2" id="mCall" href="#contact">Call now</a></div>
+
+<script>
+/*CONFIG-START*/
+const SITE = {
+  "mode": "demo",
+  "company": "Valley Shine Co.",
+  "initials": "VS",
+  "industry": "Local Services",
+  "tagline": "Home Cleaning · East Valley",
+  "phoneDisplay": "(480) 555-0177",
+  "phoneHref": "tel:+14805550177",
+  "email": "hello@valleyshine.example",
+  "address": "Serving Mesa & the East Valley, AZ",
+  "hours": [
+    {"d":"Mon – Sat","h":"7:00 AM – 7:00 PM"},
+    {"d":"Sunday","h":"Closed"}
+  ],
+  "serviceArea": ["Mesa","Gilbert","Chandler","Tempe","Queen Creek","Apache Junction","Scottsdale","Phoenix","Glendale","Peoria"],
+  "colors": {"primary":"#0e7c86","accent":"#f4b942","ink":"#17323a","paper":"#f6fbfb","deep":"#0c2b33"},
+  "hero": {
+    "eyebrow": "Home cleaning · Mesa & the East Valley",
+    "headline": "Come home to *sparkling*, every time.",
+    "sub": "Background-checked local pros, flat pricing you see before you book, and a 200% happiness guarantee. Book in about a minute — no in-home estimate, no phone tag.",
+    "cta": "Book my cleaning",
+    "badgeTitle": "4.9 from 1,200+ cleans",
+    "badgeSub": "Sample rating for this demo",
+    "checks": ["Background-checked pros","Supplies included","Happiness guaranteed"]
+  },
+  "servicesTitle": "Pick your shine",
+  "servicesIntro": "Flat rates by home size, shown up front. Recurring plans save 20% and you can pause or cancel anytime.",
+  "recurDiscount": 0.20,
+  "services": [
+    {"icon":"sparkle","name":"Standard Clean","desc":"The regular reset: kitchens, baths, floors, dusting, and mirrors throughout.","points":["All rooms dusted & wiped","Kitchen & bath sanitized","Floors vacuumed & mopped"],"price":139,"per":"per visit · up to 2 bed"},
+    {"icon":"deep","name":"Deep Clean","desc":"Top-to-bottom detail for first visits, spring cleaning, and post-party recovery.","points":["Baseboards, vents & fans","Inside oven & fridge","Cabinet fronts & grout detail"],"price":249,"per":"per visit · up to 2 bed","pop":true},
+    {"icon":"move","name":"Move-In / Move-Out","desc":"Empty-home detail that gets deposits back and new homes move-in ready.","points":["Inside every cabinet & drawer","Appliances inside & out","Walls spot-cleaned"],"price":299,"per":"per visit · up to 2 bed"},
+    {"icon":"window","name":"Window Cleaning","desc":"Inside, outside, screens, and tracks — desert dust doesn't stand a chance.","points":["Interior & exterior glass","Screens washed","Tracks & sills detailed"],"price":119,"per":"up to 15 windows"},
+    {"icon":"wash","name":"Pressure Washing","desc":"Driveways, patios, and walkways brought back to like-new.","points":["Driveway & walkways","Patio & pool deck","Oil stain treatment"],"price":179,"per":"standard driveway"},
+    {"icon":"rental","name":"Rental Turnover","desc":"Fast, photo-documented turnovers for landlords and short-term rentals.","points":["Same-day available","Photo report included","Restock & linen service"],"price":129,"per":"per turnover"}
+  ],
+  "baTitle": "Drag it. That's the difference.",
+  "baIntro": "Desert dust, hard-water spots, and everyday life build up quietly. A deep clean resets the whole house — here's the kitchen version.",
+  "stats": [
+    {"n":"1,200+","l":"Cleans completed"},
+    {"n":"4.9★","l":"Average rating"},
+    {"n":"200%","l":"Happiness guarantee"}
+  ],
+  "checkTitle": "Every clean, every time",
+  "checkIntro": "Our pros work from a room-by-room checklist, so nothing depends on who shows up that day.",
+  "checklist": [
+    {"room":"Kitchen","items":["Counters & backsplash sanitized","Stovetop & microwave inside","Sink polished, fixtures shined","Trash out, floors mopped"]},
+    {"room":"Bathrooms","items":["Shower & tub descaled","Toilets sanitized inside & out","Mirrors streak-free","Fixtures polished"]},
+    {"room":"Living Areas","items":["Dusting top to bottom","Glass & mirrors wiped","Floors vacuumed & mopped","Cushions fluffed, throws folded"]},
+    {"room":"Bedrooms","items":["Beds made, linens changed*","Nightstands & lamps dusted","Closet doors & handles wiped","Floors vacuumed under bed"]}
+  ],
+  "bookTitle": "Your clean home is four taps away",
+  "bookIntro": "See your exact price before you commit to anything. Pay after the clean, tip in the app, reschedule free.",
+  "bookServices": [
+    {"name":"Standard Clean","base":139},
+    {"name":"Deep Clean","base":249},
+    {"name":"Move-In / Out","base":299},
+    {"name":"Windows Only","base":119}
+  ],
+  "bookSizes": [
+    {"name":"Studio / 1 bed","sub":"Up to 900 sq ft","add":0},
+    {"name":"2 bed / 2 bath","sub":"900–1,400 sq ft","add":30},
+    {"name":"3 bed / 2 bath","sub":"1,400–2,000 sq ft","add":60},
+    {"name":"4+ bed","sub":"2,000+ sq ft","add":100}
+  ],
+  "bookFreq": [
+    {"name":"One-time","mult":1},
+    {"name":"Every 2 weeks −20%","mult":0.8},
+    {"name":"Weekly −25%","mult":0.75}
+  ],
+  "bookExtras": [
+    {"name":"Inside the fridge","price":35},
+    {"name":"Inside the oven","price":35},
+    {"name":"Interior windows","price":45},
+    {"name":"Laundry wash & fold","price":30}
+  ],
+  "bookTimes": ["8:00 AM","9:30 AM","11:00 AM","12:30 PM","2:00 PM","3:30 PM"],
+  "bookFullTimes": ["9:30 AM","12:30 PM"],
+  "areaTitle": "Proudly cleaning the East Valley",
+  "areaIntro": "Local teams, local dispatch — most neighborhoods can book next-day. Don't see your town? Call and ask.",
+  "testimonials": [
+    {"q":"Booked at lunch, house was spotless by dinner. The checklist they leave on the counter is genius — nothing missed.","name":"Sample review","where":"Standard clean · Mesa"},
+    {"q":"Our move-out clean got the full deposit back. The landlord literally asked who we used.","name":"Sample review","where":"Move-out · Gilbert"},
+    {"q":"Same two pros every other week, they know our dogs by name, and I haven't touched a mop in a year.","name":"Sample review","where":"Recurring · Chandler"}
+  ],
+  "testimonialsAreSamples": true,
+  "faqs": [
+    {"q":"Do I need to be home during the clean?","a":"Nope — most customers aren't. Leave a key, garage code, or smart-lock code in your booking notes. Every pro is background-checked, bonded, and insured."},
+    {"q":"What if I'm not happy with the clean?","a":"Tell us within 24 hours and we come back and re-clean the missed areas free. Still not happy? That visit is on us — that's the 200% guarantee."},
+    {"q":"Do you bring supplies and equipment?","a":"Yes, everything — including HEPA vacuums and eco-friendly products safe for kids and pets. Prefer your own products? Leave them out and note it in the booking."},
+    {"q":"How does recurring pricing work?","a":"Every-two-weeks plans save 20%, weekly saves 25%, applied automatically. Pause, skip, or cancel anytime from your account — no contracts, no cancellation fees."},
+    {"q":"Are you insured?","a":"Fully bonded and insured, and every team member passes a background check before their first solo clean. Certificates available on request."}
+  ],
+  "contactTitle": "Questions? A human answers.",
+  "contactIntro": "Call or text seven days a week, or request a callback and we'll ring you within one business hour."
+};
+/*CONFIG-END*/
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isDemo=SITE.mode==="demo";
+document.title=SITE.company+(isDemo?" — Demo site by Grid Launch Designs":" — Concept redesign by Grid Launch Designs");
+for(const k in SITE.colors)document.documentElement.style.setProperty("--"+k,SITE.colors[k]);
+$("#banner").innerHTML=isDemo
+ ? `Demo site by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — <b>${esc(SITE.company)}</b> is a fictional ${esc(SITE.industry.toLowerCase())} business. This is what your website could look like.`
+ : `Concept redesign by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — prepared for <b>${esc(SITE.company)}</b>, not yet launched. Like it? Text <a href="sms:+16233329418">(623) 332-9418</a>.`;
+$("#logoMark").textContent=SITE.initials||SITE.company.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
+$("#logoName").textContent=SITE.company;
+$("#logoSub").textContent=SITE.tagline;
+$("#heroCall").href=SITE.phoneHref;$("#heroCall").textContent="Call "+SITE.phoneDisplay;
+$("#mCall").href=SITE.phoneHref;$("#mCall").textContent="Call "+SITE.phoneDisplay;
+$("#burger").onclick=()=>$("#navLinks").classList.toggle("open");
+$$("#navLinks a").forEach(a=>a.onclick=()=>$("#navLinks").classList.remove("open"));
+
+$("#heroEyebrow").textContent=SITE.hero.eyebrow;
+$("#heroHeadline").innerHTML=esc(SITE.hero.headline).replace(/\*([^*]+)\*/g,'<span class="hl">$1</span>');
+$("#heroSub").textContent=SITE.hero.sub;
+$("#heroCta").textContent=SITE.hero.cta;
+$("#badgeTitle").textContent=SITE.hero.badgeTitle||"";
+if(!SITE.hero.badgeTitle)document.querySelector(".hero-badge").style.display="none";
+$("#badgeSub").textContent=SITE.hero.badgeSub||"";
+$("#heroChecks").innerHTML=(SITE.hero.checks||[]).map(c=>`<span>${esc(c)}</span>`).join("");
+$("#heroArt").innerHTML=`<svg viewBox="0 0 520 400" role="img" aria-label="Sparkling clean home illustration">
+<rect width="520" height="400" rx="12" fill="#e3f2f3"/>
+<circle cx="440" cy="66" r="36" fill="#f4b942"/>
+<path d="M0 330 L120 256 L240 312 L370 240 L520 318 L520 400 L0 400Z" fill="#bfe0e2"/>
+<g stroke="#0e7c86" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M140 330 V196 L260 118 L380 196 V330"/><path d="M118 204 L260 106 L402 204"/></g>
+<rect x="232" y="248" width="56" height="82" rx="6" fill="#f4b942"/>
+<g fill="#fff"><rect x="168" y="222" width="44" height="44" rx="5"/><rect x="310" y="222" width="44" height="44" rx="5"/></g>
+<g stroke="#0e7c86" stroke-width="4"><path d="M190 222v44M168 244h44M332 222v44M310 244h44"/></g>
+<g fill="#0e7c86"><path d="M108 150l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/>
+<path d="M408 158l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/>
+<path d="M356 84l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/></g>
+<g fill="#7d8c6f"><path d="M84 330q-5-38 5-58q4 26 10 34q2-22 10-30q0 28 7 54Z"/>
+<path d="M420 330q-5-34 5-50q3 22 9 30q2-19 9-26q0 24 6 46Z"/></g>
+<rect x="0" y="330" width="520" height="70" fill="#a8d3d6"/>
+</svg>`;
+
+/* services */
+const ICONS={
+ sparkle:'<svg width="29" height="29" viewBox="0 0 24 24" fill="#0e7c86"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4Z"/></svg>',
+ deep:'<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8M8.5 11h5M11 8.5v5"/></svg>',
+ move:'<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.9"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
+ window:'<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>',
+ wash:'<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.9"><path d="M4 20c4-1 6-4 7-8M8 20c4-1 7-5 8-10M13 20c4-2 6-6 7-11"/><circle cx="6" cy="6" r="2.4"/></svg>',
+ rental:'<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="1.9"><path d="M4 11l8-7 8 7v9H4v-9Z"/><circle cx="12" cy="14" r="2.4"/><path d="M12 16.4V19"/></svg>'};
+let recurring=false;
+$("#svcTitle").textContent=SITE.servicesTitle;
+$("#svcIntro").textContent=SITE.servicesIntro;
+function renderServices(){
+ $("#svcGrid").innerHTML=SITE.services.map((s,i)=>{
+  const price=recurring?Math.round(s.price*(1-SITE.recurDiscount)):s.price;
+  return `<article class="svc reveal in${s.pop?" pop":""}">${s.pop?'<span class="pop-tag">Most booked</span>':""}
+  <div class="ic">${ICONS[s.icon]||ICONS.sparkle}</div>
+  <h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+  ${s.points?`<ul>${s.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
+  <div class="price-row">${recurring?`<span class="was">$${s.price}</span>`:""}<span class="price">$${price}</span><span class="per">${esc(s.per)}${recurring?" · recurring":""}</span></div>
+  <button data-book-svc="${i}">Book ${esc(s.name)}</button></article>`;
+ }).join("");
+ $$("[data-book-svc]").forEach(b=>b.onclick=()=>{
+  const name=SITE.services[+b.dataset.bookSvc].name;
+  const idx=SITE.bookServices.findIndex(x=>name.startsWith(x.name.split(" ")[0]));
+  if(idx>=0)selectBookService(idx);
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+ });
+}
+renderServices();
+$("#tgOnce").onclick=()=>{recurring=false;$("#tgOnce").classList.add("on");$("#tgRecur").classList.remove("on");renderServices();};
+$("#tgRecur").onclick=()=>{recurring=true;$("#tgRecur").classList.add("on");$("#tgOnce").classList.remove("on");renderServices();};
+
+/* before / after */
+function kitchenSVG(clean){
+ const wall=clean?"#eaf5f6":"#cfc4ae", cab=clean?"#0e7c86":"#8a7a5f", counter=clean?"#ffffff":"#b3a284",
+       floor=clean?"#cfe7e9":"#a08c66", shine=clean?1:0;
+ return `<svg viewBox="0 0 640 440" role="img" aria-label="${clean?"After":"Before"} kitchen illustration">
+ <rect width="640" height="440" fill="${wall}"/>
+ <rect x="0" y="330" width="640" height="110" fill="${floor}"/>
+ <g><rect x="60" y="70" width="150" height="110" rx="6" fill="${cab}"/><rect x="226" y="70" width="150" height="110" rx="6" fill="${cab}"/>
+ <rect x="392" y="70" width="90" height="110" rx="6" fill="${cab}"/></g>
+ <g fill="#fff" opacity="${clean?0.9:0.35}"><circle cx="196" cy="128" r="6"/><circle cx="362" cy="128" r="6"/><circle cx="468" cy="128" r="6"/></g>
+ <rect x="500" y="70" width="86" height="260" rx="8" fill="${clean?"#dfe9ea":"#9c8f74"}"/>
+ <path d="M500 150h86" stroke="${clean?"#b9d2d6":"#7d6f55"}" stroke-width="5"/>
+ <rect x="46" y="246" width="452" height="22" rx="4" fill="${counter}"/>
+ <g><rect x="60" y="268" width="130" height="92" fill="${cab}"/><rect x="206" y="268" width="130" height="92" fill="${cab}"/>
+ <rect x="352" y="268" width="130" height="92" fill="${cab}"/></g>
+ <rect x="228" y="222" width="86" height="24" rx="4" fill="${clean?"#17323a":"#5d5140"}"/>
+ <g fill="${clean?"#f4b942":"#8a7a5f"}"><circle cx="248" cy="234" r="7"/><circle cx="272" cy="234" r="7"/><circle cx="296" cy="234" r="7"/></g>
+ <path d="M104 246v-34a14 14 0 0 1 28 0" fill="none" stroke="${clean?"#7fb6bc":"#8a7a5f"}" stroke-width="8" stroke-linecap="round"/>
+ <rect x="86" y="238" width="52" height="10" rx="4" fill="${clean?"#b9d2d6":"#8a7a5f"}"/>
+ ${clean?`<g fill="#f4b942"><path d="M150 44l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/>
+ <path d="M448 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/><path d="M300 196l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/></g>
+ <g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M84 92l34 34M250 92l34 34"/></g>`
+ :`<g fill="#7d6f55" opacity=".55"><ellipse cx="150" cy="240" rx="34" ry="7"/><ellipse cx="420" cy="242" rx="42" ry="8"/>
+ <ellipse cx="300" cy="392" rx="70" ry="12"/><ellipse cx="120" cy="404" rx="52" ry="10"/></g>
+ <g stroke="#7d6f55" stroke-width="4" opacity=".5"><path d="M70 200q30 14 60 4M400 206q34 12 66 2"/></g>`}
+ </svg>`;
+}
+$("#baBefore").innerHTML=kitchenSVG(false);
+$("#baAfter").innerHTML=kitchenSVG(true);
+$("#baTitle").textContent=SITE.baTitle;
+$("#baIntro").textContent=SITE.baIntro;
+if(!(SITE.stats||[]).length)$("#baStats").style.display="none";
+$("#baStats").innerHTML=(SITE.stats||[]).map(s=>`<div class="t"><b>${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("");
+const baBox=$("#baBox");
+function baSet(clientX){
+ const r=baBox.getBoundingClientRect();
+ const pct=Math.max(4,Math.min(96,(clientX-r.left)/r.width*100));
+ $("#baAfter").style.clipPath=`inset(0 0 0 ${pct}%)`;
+ $("#baHandle").style.left=pct+"%";$("#baKnob").style.left=pct+"%";
+}
+let baDrag=false;
+baBox.addEventListener("pointerdown",e=>{baDrag=true;baBox.setPointerCapture(e.pointerId);baSet(e.clientX);});
+baBox.addEventListener("pointermove",e=>{if(baDrag)baSet(e.clientX);});
+baBox.addEventListener("pointerup",()=>baDrag=false);
+baBox.addEventListener("pointercancel",()=>baDrag=false);
+
+/* checklist */
+$("#checkTitle").textContent=SITE.checkTitle;
+$("#checkIntro").textContent=SITE.checkIntro;
+$("#checkGrid").innerHTML=SITE.checklist.map(r=>`<div class="room reveal"><h3>${esc(r.room)}</h3>
+<ul>${r.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+
+/* booking flow */
+$("#bookTitle").textContent=SITE.bookTitle;
+$("#bookIntro").textContent=SITE.bookIntro;
+$("#bookNote").textContent=isDemo?"Demo booking flow — no real appointment is made and no payment is taken.":"Concept booking flow — on launch, this books real appointments with text reminders.";
+const book={step:0,service:1,size:1,freq:0,extras:new Set(),time:null};
+function selectBookService(i){
+ book.service=i;
+ $$("#bookServices .opt").forEach((el,j)=>el.classList.toggle("on",j===i));
+}
+$("#bookServices").innerHTML=SITE.bookServices.map((s,i)=>`<button class="opt${i===book.service?" on":""}" data-i="${i}">
+<b>${esc(s.name)}</b><span>from </span><span class="pr">$${s.base}</span></button>`).join("");
+$$("#bookServices .opt").forEach(b=>b.onclick=()=>selectBookService(+b.dataset.i));
+$("#bookSizes").innerHTML=SITE.bookSizes.map((s,i)=>`<button class="opt${i===book.size?" on":""}" data-i="${i}">
+<b>${esc(s.name)}</b><span>${esc(s.sub)}${s.add?` · +$${s.add}`:" · included"}</span></button>`).join("");
+$$("#bookSizes .opt").forEach(b=>b.onclick=()=>{book.size=+b.dataset.i;$$("#bookSizes .opt").forEach(x=>x.classList.toggle("on",x===b));});
+$("#bookFreq").innerHTML=SITE.bookFreq.map((f,i)=>`<button data-i="${i}" class="${i===0?"on":""}">${esc(f.name)}</button>`).join("");
+$$("#bookFreq button").forEach(b=>b.onclick=()=>{book.freq=+b.dataset.i;$$("#bookFreq button").forEach(x=>x.classList.toggle("on",x===b));});
+$("#bookExtras").innerHTML=SITE.bookExtras.map((x,i)=>`<label class="extra">
+<input type="checkbox" data-x="${i}"> ${esc(x.name)} <span class="pr">+$${x.price}</span></label>`).join("");
+$$("#bookExtras input").forEach(c=>c.onchange=()=>{const i=+c.dataset.x;c.checked?book.extras.add(i):book.extras.delete(i);});
+const today=new Date();today.setDate(today.getDate()+2);
+const iso=d=>d.toISOString().slice(0,10);
+$("#bookDate").value=iso(today);$("#bookDate").min=iso(new Date());
+$("#bookTimes").innerHTML=SITE.bookTimes.map(t=>{
+ const full=(SITE.bookFullTimes||[]).includes(t);
+ return `<button data-t="${esc(t)}" ${full?"disabled title='Booked'":""}>${esc(t)}${full?" · booked":""}</button>`;
+}).join("");
+$$("#bookTimes button:not(:disabled)").forEach(b=>b.onclick=()=>{book.time=b.dataset.t;$$("#bookTimes button").forEach(x=>x.classList.toggle("on",x===b));});
+function bookPrice(){
+ const base=SITE.bookServices[book.service].base+SITE.bookSizes[book.size].add;
+ const extras=[...book.extras].reduce((sum,i)=>sum+SITE.bookExtras[i].price,0);
+ return Math.round((base+extras)*SITE.bookFreq[book.freq].mult);
+}
+function renderSummary(){
+ const d=new Date($("#bookDate").value+"T12:00:00");
+ const when=d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+ const extras=[...book.extras].map(i=>SITE.bookExtras[i].name).join(", ")||"None";
+ $("#bookSummary").innerHTML=`
+  <div class="row"><span>Service</span><b>${esc(SITE.bookServices[book.service].name)}</b></div>
+  <div class="row"><span>Home</span><b>${esc(SITE.bookSizes[book.size].name)}</b></div>
+  <div class="row"><span>Frequency</span><b>${esc(SITE.bookFreq[book.freq].name)}</b></div>
+  <div class="row"><span>Extras</span><b>${esc(extras)}</b></div>
+  <div class="row"><span>When</span><b>${when}${book.time?" · "+esc(book.time):""}</b></div>
+  <div class="row total"><span>Total per visit</span><b>$${bookPrice()}</b></div>`;
+}
+function gotoStep(n){
+ book.step=n;
+ $$(".book-step").forEach(s=>s.classList.toggle("on",+s.dataset.step===n));
+ $$("#bookProgress i").forEach((el,i)=>el.classList.toggle("on",i<=n));
+ $("#bookBack").style.display=n===0?"none":"inline-flex";
+ $("#bookNext").textContent=n===3?"Confirm booking ✓":"Continue →";
+ if(n===3)renderSummary();
+}
+$("#bookBack").onclick=()=>gotoStep(Math.max(0,book.step-1));
+$("#bookNext").onclick=()=>{
+ if(book.step===2&&!book.time){
+  $$("#bookTimes button:not(:disabled)")[0]?.focus();
+  $("#bookTimes").scrollIntoView({behavior:"smooth",block:"center"});
+  return;
+ }
+ if(book.step<3){gotoStep(book.step+1);return;}
+ const ok=$("#bookOk");ok.style.display="block";
+ const name=$("#bookName").value.trim();
+ ok.innerHTML=isDemo
+  ?`✓ ${name?esc(name)+", your":"Your"} ${esc(SITE.bookServices[book.service].name.toLowerCase())} is noted at <b>$${bookPrice()}</b> per visit. That's the whole booking — 60 seconds, exact price. (Demo only; nothing was actually scheduled.)`
+  :`✓ ${name?esc(name)+", your":"Your"} ${esc(SITE.bookServices[book.service].name.toLowerCase())} is noted at <b>$${bookPrice()}</b> per visit. On the launched site this confirms instantly with text reminders.`;
+ $("#bookNext").textContent="Booked ✓";$("#bookNext").disabled=true;
+};
+
+/* area */
+$("#areaTitle").textContent=SITE.areaTitle;
+$("#areaIntro").textContent=SITE.areaIntro;
+$("#areaChips").innerHTML=SITE.serviceArea.map(c=>`<span class="chip">📍 ${esc(c)}</span>`).join("");
+
+/* testimonials */
+let ti=0;
+function showT(){const t=SITE.testimonials[ti];if(!t)return;
+ $("#tQuote").textContent="“"+t.q+"”";$("#tWho").textContent=t.name;$("#tWhere").textContent=t.where||"";}
+if(SITE.testimonials&&SITE.testimonials.length){
+ showT();
+ $("#tPrev").onclick=()=>{ti=(ti-1+SITE.testimonials.length)%SITE.testimonials.length;showT();};
+ $("#tNext").onclick=()=>{ti=(ti+1)%SITE.testimonials.length;showT();};
+ setInterval(()=>{ti=(ti+1)%SITE.testimonials.length;showT();},7000);
+ $("#tNote").textContent=SITE.testimonialsAreSamples?"Sample reviews shown for this fictional demo brand — a real build carries your actual customer reviews, added only with permission.":"";
+}else{$("#testiSec").style.display="none";}
+
+/* faq */
+$("#faqList").innerHTML=SITE.faqs.map(f=>`<div class="qa"><button>${esc(f.q)}<span class="plus">+</span></button><div class="a"><p>${esc(f.a)}</p></div></div>`).join("");
+$$(".qa button").forEach(b=>b.onclick=()=>{
+ const qa=b.parentElement,was=qa.classList.contains("open");
+ $$(".qa").forEach(x=>x.classList.remove("open"));
+ if(!was)qa.classList.add("open");
+});
+
+/* contact */
+$("#contactTitle").textContent=SITE.contactTitle;
+$("#contactIntro").textContent=SITE.contactIntro;
+$("#cinfo").innerHTML=`
+ <div><b>Call or text</b><a href="${SITE.phoneHref}">${esc(SITE.phoneDisplay)}</a></div>
+ ${SITE.email?`<div><b>Email</b><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></div>`:""}
+ <div><b>Service area</b><span>${esc(SITE.address)}</span></div>
+ <div><b>Hours</b><span>${SITE.hours.map(h=>esc(h.d)+": "+esc(h.h)).join("<br>")}</span></div>`;
+$("#formService").innerHTML=SITE.services.map(s=>`<option>${esc(s.name)}</option>`).join("")+"<option>Something else</option>";
+$("#formNote").textContent=isDemo?"Demo form — submissions go to Grid Launch Designs, not a real cleaning company.":"Concept form — on launch, requests go straight to "+SITE.company+".";
+$("#quoteForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=new FormData(e.target).get("name");
+ const ok=$("#formOk");ok.style.display="block";
+ ok.textContent=isDemo
+  ?`Thanks, ${name}! This is a demo form, so no callback is coming — but your real customers would hear back within the hour. Want one like it? Text (623) 332-9418.`
+  :`Thanks, ${name}! On the launched site this goes straight to ${SITE.company}. Concept by Grid Launch Designs — text (623) 332-9418 to make it real.`;
+};
+$("#footName").textContent=SITE.company;
+$("#footLine").textContent=SITE.tagline+" · "+SITE.address+" · "+SITE.phoneDisplay;
+$("#footCredit").innerHTML=isDemo
+ ?`Demo website by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> · Fictional business — no real bookings taken here.`
+ :`Concept redesign by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — not yet launched. Text (623) 332-9418.`;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
