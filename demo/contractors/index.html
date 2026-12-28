@@ -1,38 +1,578 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desert Peak Builders — Demo site by Grid Launch Designs</title>
-<meta name="description" content="Demo Contractors & Trades website by Grid Launch Designs. Fictional business, built to show what your site could look like.">
+<meta name="description" content="Contractor website concept by Grid Launch Designs.">
 <style>
-*{margin:0;box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;color:#17202a;line-height:1.6}
-.demo-bar{background:#0a1010;color:#c6ff3d;text-align:center;padding:10px 16px;font-size:14px}
-.demo-bar a{color:#fff}
-header{background:#1c1410;color:#fff;padding:18px 6vw;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-weight:900;font-size:22px}nav a{color:#e5e7eb;text-decoration:none;margin-left:20px}
-.call{background:#b45309;color:#fff!important;padding:11px 18px;border-radius:8px;font-weight:800}
-.hero{background:#1c1410;color:#fff;padding:64px 6vw}
-.eyebrow{color:#b45309;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;filter:brightness(1.7)}
-h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:14px 0;max-width:760px}
-.hero p{font-size:19px;color:#d6dde3;max-width:620px}
-.btn{display:inline-block;margin-top:26px;background:#b45309;color:#fff;padding:15px 26px;border-radius:8px;font-weight:800;text-decoration:none}
-section{padding:56px 6vw}h2{font-size:32px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{border:1px solid #e2e8f0;border-radius:12px;padding:24px}.card h3{margin-bottom:8px}
-.alt{background:#f6f8f9}
-form{max-width:560px;display:grid;gap:12px}input,textarea{padding:14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;width:100%}
-button{background:#b45309;color:#fff;border:0;padding:15px;border-radius:8px;font-weight:800;font-size:16px;cursor:pointer}
-footer{background:#1c1410;color:#cbd5e1;padding:34px 6vw;font-size:14px}
-@media(max-width:640px){nav a{margin-left:12px}.hero{padding:44px 6vw}}
-</style></head><body>
-<div class="demo-bar">Demo site by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — Desert Peak Builders is a fictional Contractors & Trades business. This is what your website could look like.</div>
-<header><div class="logo">Desert Peak Builders</div><nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a class="call" href="tel:+14805550142">Call (480) 555-0142</a></nav></header>
-<div class="hero"><div class="eyebrow">Contractors & Trades · East Valley, Arizona</div><h1>A contractor site that wins the call before the estimate.</h1><p>Remodels, additions, and repairs — done right, on schedule.</p><a class="btn" href="#contact">Get a quote</a></div>
-<section id="services"><h2>What we do</h2><div class="grid"><article class="card"><h3>Kitchen & Bath Remodels</h3><p>Full-scope remodels with a written timeline and one point of contact.</p></article><article class="card"><h3>Home Additions</h3><p>Extra rooms, casitas, and garage conversions permitted and built in-house.</p></article><article class="card"><h3>Repairs & Punch Lists</h3><p>Drywall, doors, trim, and the small jobs other contractors skip.</p></article></div></section>
-<section id="about" class="alt"><h2>About Desert Peak Builders</h2><p style="max-width:720px">Desert Peak Builders is a fictional demo business created by Grid Launch Designs to show how a contractor website can present services, service area, and a fast quote path.</p>
-<p style="max-width:720px;margin-top:14px">On a real build, this section carries your story, your service area, and your proof — photos of real work and reviews from real customers, added only with permission.</p></section>
-<section id="contact"><h2>Request a quote</h2>
-<p style="margin-bottom:18px">Prefer to talk? <a href="tel:+14805550142">Call (480) 555-0142</a> (demo number).</p>
-<form action="https://gridlaunchdesigns.com/#contact" method="get">
-<input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" type="tel">
-<textarea name="details" rows="4" placeholder="Tell us about the job"></textarea>
-<button type="submit">Send request (demo — goes to Grid Launch Designs)</button></form></section>
-<footer>Desert Peak Builders · Demo website by <a href="https://gridlaunchdesigns.com" style="color:#c6ff3d">Grid Launch Designs</a> · Fictional business — no real services offered here.</footer>
-</body></html>
+:root{--primary:#e85d04;--accent:#ffb703;--ink:#171310;--paper:#faf6f0;--mut:#6b5f55;--line:#e7ddd2;--dark:#14100c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{padding-left:22px!important;padding-right:22px!important;max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.cond{font-family:"Arial Narrow","Segoe UI",system-ui,sans-serif;letter-spacing:.01em}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:800;color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--primary);color:#fff;font-weight:800;text-decoration:none;padding:15px 28px;border-radius:4px;border:2px solid var(--primary);cursor:pointer;font-size:16px;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(232,93,4,.35)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{border-color:#fff;box-shadow:none}
+.btn.dark{background:var(--ink);border-color:var(--ink)}
+/* concept banner */
+.banner{background:#0a1010;color:#e8f5d8;text-align:center;padding:9px 16px;font-size:13.5px;position:relative;z-index:60}
+.banner b{color:#c6ff3d}.banner a{color:#fff;font-weight:700}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(20,16,12,.96);backdrop-filter:blur(8px);color:#fff;border-bottom:3px solid var(--primary)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-mark{width:44px;height:44px;background:var(--primary);display:grid;place-items:center;border-radius:4px;font-weight:900;font-size:19px;color:#fff;flex:none}
+.logo-name{font-weight:900;font-size:20px;line-height:1.05;text-transform:uppercase}
+.logo-sub{font-size:11px;letter-spacing:.24em;color:var(--accent);text-transform:uppercase;font-weight:700}
+nav.links{display:flex;gap:26px;align-items:center}
+nav.links a{color:#e9e2d9;text-decoration:none;font-weight:600;font-size:15px}
+nav.links a:hover{color:var(--accent)}
+.call-btn{background:var(--primary);color:#fff!important;padding:11px 20px;border-radius:4px;font-weight:800!important}
+.burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+/* hero */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+ background-size:44px 44px;mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;padding:76px 0 84px}
+.hero h1{font-size:clamp(42px,6.4vw,74px);line-height:.98;text-transform:uppercase;font-weight:900;margin:16px 0 18px}
+.hero h1 .hl{color:var(--primary)}
+.hero p.lede{font-size:19px;color:#d9cfc2;max-width:560px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.trust-row{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.trust-row .t b{display:block;font-size:27px;color:var(--accent);line-height:1}
+.trust-row .t span{font-size:13px;color:#bfb3a4;text-transform:uppercase;letter-spacing:.08em}
+.hero-art{position:relative}
+.hero-card{background:linear-gradient(160deg,#241a12,#171310);border:1px solid rgba(255,183,3,.35);border-radius:10px;padding:18px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.hero-badge{position:absolute;left:-14px;bottom:26px;background:#fff;color:var(--ink);border-radius:8px;padding:13px 17px;box-shadow:0 16px 34px rgba(0,0,0,.4);display:flex;gap:11px;align-items:center;max-width:270px}
+.hero-badge .dot{width:11px;height:11px;border-radius:50%;background:#2e9e4f;flex:none;box-shadow:0 0 0 5px rgba(46,158,79,.2)}
+.hero-badge b{font-size:14.5px;line-height:1.25;display:block}
+.hero-badge span{font-size:12.5px;color:var(--mut)}
+/* marquee */
+.marquee{background:var(--primary);color:#fff;overflow:hidden;padding:11px 0;font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:14px;white-space:nowrap}
+.marquee-track{display:inline-block;animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:82px 0}
+.sec-head{max-width:720px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(32px,4.6vw,50px);line-height:1.02;text-transform:uppercase;font-weight:900;margin:12px 0}
+.sec-head p{color:var(--mut);font-size:17.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:8px;padding:30px 26px;transition:.25s}
+.svc:hover{transform:translateY(-6px);border-top-color:var(--primary);box-shadow:0 20px 40px rgba(23,19,16,.13)}
+.svc .ic{width:56px;height:56px;border-radius:8px;background:#fdeee2;display:grid;place-items:center;margin-bottom:18px}
+.svc h3{font-size:22px;text-transform:uppercase;margin-bottom:9px}
+.svc p{color:var(--mut);font-size:15.5px}
+.svc ul{list-style:none;margin-top:15px}
+.svc li{font-size:14.5px;padding:5px 0 5px 24px;position:relative;font-weight:600}
+.svc li::before{content:"▸";position:absolute;left:4px;color:var(--primary);font-weight:900}
+.svc .from{margin-top:17px;font-weight:900;color:var(--primary);font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+/* process */
+.process{background:var(--ink);color:#fff}
+.process .sec-head p{color:#bfb3a4}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:28px 24px;position:relative;background:rgba(255,255,255,.03)}
+.step .num{font-size:56px;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--primary);line-height:1}
+.step h3{text-transform:uppercase;font-size:20px;margin:14px 0 8px}
+.step p{color:#cfc4b6;font-size:15px}
+/* projects */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tab{background:#fff;border:2px solid var(--ink);padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer;font-size:14.5px;transition:.2s}
+.tab.on{background:var(--ink);color:#fff}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj{border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.25s}
+.proj:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(23,19,16,.16)}
+.proj .scene{height:205px;position:relative}
+.proj .scene svg{width:100%;height:100%}
+.proj .tag{position:absolute;top:13px;left:13px;background:rgba(20,16,12,.85);color:var(--accent);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.proj .body{padding:20px 22px}
+.proj h3{font-size:20px;text-transform:uppercase}
+.proj p{color:var(--mut);font-size:14.5px;margin-top:5px}
+.proj .meta{display:flex;gap:16px;margin-top:13px;font-size:13px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.05em}
+/* estimator */
+.estimator{background:linear-gradient(150deg,#241a12,var(--dark));color:#fff;border-radius:14px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.estimator h2{font-size:clamp(30px,4vw,44px);text-transform:uppercase;line-height:1.02;margin:10px 0 14px}
+.estimator p{color:#cfc4b6}
+.est-controls{display:grid;gap:22px}
+.est-controls label{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:9px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.3);padding:11px 16px;border-radius:6px;font-weight:700;cursor:pointer;font-size:14.5px}
+.seg button.on{background:var(--primary);border-color:var(--primary)}
+input[type=range]{width:100%;accent-color:var(--primary);height:32px}
+.range-val{font-size:15px;color:#fff;font-weight:700}
+.est-out{background:rgba(255,255,255,.05);border:1px solid rgba(255,183,3,.4);border-radius:10px;padding:26px;text-align:center;align-self:center}
+.est-out .lbl{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#bfb3a4;font-weight:800}
+.est-out .amt{font-size:clamp(34px,4.6vw,52px);font-weight:900;color:var(--accent);line-height:1.1;margin:8px 0}
+.est-out p{font-size:13.5px}
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.about-art{border-radius:12px;overflow:hidden;box-shadow:0 26px 52px rgba(23,19,16,.2)}
+.about-grid h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase;line-height:1.02;margin:12px 0 16px}
+.about-grid p{color:var(--mut);font-size:17px;margin-bottom:15px}
+.checks{list-style:none;margin:22px 0 30px;display:grid;gap:12px}
+.checks li{padding-left:36px;position:relative;font-weight:700}
+.checks li::before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;background:var(--primary);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.chip{background:#fff;border:1.5px solid var(--line);padding:8px 15px;border-radius:999px;font-weight:700;font-size:14px}
+/* testimonials */
+.testi{background:#f3eadd}
+.tcard{background:#fff;border-radius:10px;padding:32px;border:1px solid var(--line);max-width:820px;margin:0 auto;text-align:center;box-shadow:0 18px 40px rgba(23,19,16,.08)}
+.stars{color:var(--accent);font-size:22px;letter-spacing:4px;text-shadow:0 1px 0 #d99a00}
+.tcard blockquote{font-size:clamp(19px,2.6vw,25px);font-weight:600;line-height:1.45;margin:16px 0}
+.tcard .who{font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.tcard .where{color:var(--mut);font-size:14px}
+.tnav{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.tnav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:19px;cursor:pointer;font-weight:900}
+.tnav button:hover{background:var(--ink);color:#fff}
+.sample-note{text-align:center;color:var(--mut);font-size:13px;margin-top:16px}
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.qa{border:1px solid var(--line);background:#fff;border-radius:8px;margin-bottom:12px;overflow:hidden}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:20px 24px;font-size:17px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:inherit}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.qa .a p{padding:0 24px 22px;color:var(--mut)}
+.qa.open .a{max-height:260px}
+.qa .plus{color:var(--primary);font-size:24px;line-height:1;transition:.3s}
+.qa.open .plus{transform:rotate(45deg)}
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px}
+.contact h2{font-size:clamp(32px,4.4vw,48px);text-transform:uppercase;line-height:1.02;margin:12px 0 16px}
+.contact p{color:#cfc4b6;font-size:17px}
+.cinfo{margin-top:30px;display:grid;gap:18px}
+.cinfo div b{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--accent)}
+.cinfo div span,.cinfo div a{font-size:18px;font-weight:700;text-decoration:none}
+form.quote{background:#fff;color:var(--ink);border-radius:12px;padding:34px;display:grid;gap:15px}
+form.quote h3{font-size:24px;text-transform:uppercase}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+form.quote input,form.quote select,form.quote textarea{width:100%;padding:14px 15px;border:1.5px solid #d8cec2;border-radius:6px;font:inherit;font-size:15.5px;background:#fffdfa}
+form.quote input:focus,form.quote select:focus,form.quote textarea:focus{outline:2px solid var(--primary);border-color:transparent}
+.form-ok{display:none;background:#e8f6ec;border:1.5px solid #2e9e4f;color:#14532d;border-radius:8px;padding:18px;font-weight:700}
+footer{background:#0d0a08;color:#a99b8b;padding:52px 0 110px;font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{color:#e9e2d9}
+.mobile-call{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--dark);padding:10px 14px;gap:10px}
+.mobile-call a{flex:1;text-align:center;text-decoration:none;font-weight:900;padding:14px;border-radius:6px}
+.mobile-call .c1{background:var(--primary);color:#fff}
+.mobile-call .c2{background:#fff;color:var(--ink)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){
+ .hero-grid,.about-grid,.contact-grid,.estimator{grid-template-columns:1fr}
+ .grid3,.proj-grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--dark);flex-direction:column;align-items:flex-start;padding:18px 22px;gap:16px;border-bottom:3px solid var(--primary)}
+ nav.links.open{display:flex}
+ .burger{display:block}
+ .hero-badge{left:10px}
+}
+@media(max-width:600px){
+ section{padding:58px 0}
+ .grid3,.proj-grid,.steps,.frow{grid-template-columns:1fr}
+ .estimator{padding:28px 22px}
+ .mobile-call{display:flex}
+ .hero-grid{padding:48px 0 60px}
+ .logo-name{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="banner" id="banner"></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><span class="logo-mark" id="logoMark">DP</span><span><span class="logo-name" id="logoName"></span><br><span class="logo-sub" id="logoSub"></span></span></a>
+ <button class="burger" id="burger" aria-label="Menu">☰</button>
+ <nav class="links" id="navLinks">
+  <a href="#services">Services</a><a href="#projects">Projects</a><a href="#estimator">Estimator</a><a href="#about">About</a><a href="#faq">FAQ</a>
+  <a class="call-btn" id="navCall" href="#contact">Call</a>
+ </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap hero-grid">
+ <div>
+  <div class="eyebrow" id="heroEyebrow"></div>
+  <h1 id="heroHeadline"></h1>
+  <p class="lede" id="heroSub"></p>
+  <div class="hero-ctas">
+   <a class="btn" href="#contact" id="heroCta"></a>
+   <a class="btn ghost" href="#estimator">Try the cost estimator</a>
+  </div>
+  <div class="trust-row" id="trustRow"></div>
+ </div>
+ <div class="hero-art">
+  <div class="hero-card" id="heroArt"></div>
+  <div class="hero-badge"><span class="dot"></span><span><b id="badgeTitle"></b><span id="badgeSub"></span></span></div>
+ </div>
+</div></div>
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<section id="services"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">What we build</div><h2 id="svcTitle"></h2><p id="svcIntro"></p></div>
+ <div class="grid3" id="svcGrid"></div>
+</div></section>
+
+<section class="process"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">No surprises</div><h2>From first call to final walkthrough</h2><p>A written scope, a real schedule, and one point of contact the whole way through.</p></div>
+ <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <div class="sec-head reveal"><div class="eyebrow">Recent work</div><h2 id="projTitle"></h2><p id="projIntro"></p></div>
+ <div class="tabs" id="projTabs"></div>
+ <div class="proj-grid" id="projGrid"></div>
+</div></section>
+
+<section id="estimator" style="padding-top:0"><div class="wrap">
+ <div class="estimator reveal">
+  <div>
+   <div class="eyebrow">Ballpark in 20 seconds</div>
+   <h2>What might your project cost?</h2>
+   <p>Pick a project type, drag the size, choose a finish level. You get an honest planning range — the real number comes from a free site visit and a written scope.</p>
+   <p style="margin-top:16px"><a class="btn" href="#contact">Get my written quote</a></p>
+  </div>
+  <div class="est-controls">
+   <div><label>Project type</label><div class="seg" id="estType"></div></div>
+   <div><label>Size — <span class="range-val" id="estSizeVal"></span></label>
+   <input type="range" id="estSize" min="60" max="1600" step="20" value="320"></div>
+   <div><label>Finish level</label><div class="seg" id="estFinish"></div></div>
+   <div class="est-out"><div class="lbl">Planning range</div><div class="amt" id="estAmt"></div>
+   <p id="estNote"></p></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="about" style="background:#fff"><div class="wrap about-grid">
+ <div class="about-art reveal" id="aboutArt"></div>
+ <div class="reveal">
+  <div class="eyebrow">About us</div>
+  <h2 id="aboutTitle"></h2>
+  <div id="aboutParas"></div>
+  <ul class="checks" id="aboutChecks"></ul>
+  <div class="eyebrow" style="color:var(--ink)">Service area</div>
+  <div class="chips" id="areaChips"></div>
+ </div>
+</div></section>
+
+<section class="testi" id="testiSec"><div class="wrap">
+ <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center"><div class="eyebrow">Word of mouth</div><h2>Neighbors who hired us</h2></div>
+ <div class="tcard reveal">
+  <div class="stars">★★★★★</div>
+  <blockquote id="tQuote"></blockquote>
+  <div class="who" id="tWho"></div><div class="where" id="tWhere"></div>
+ </div>
+ <div class="tnav"><button id="tPrev" aria-label="Previous">←</button><button id="tNext" aria-label="Next">→</button></div>
+ <p class="sample-note" id="tNote"></p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center"><div class="eyebrow">Before you call</div><h2>Straight answers</h2></div>
+ <div class="faq" id="faqList"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap contact-grid">
+ <div class="reveal">
+  <div class="eyebrow">Free quote</div>
+  <h2 id="contactTitle"></h2>
+  <p id="contactIntro"></p>
+  <div class="cinfo" id="cinfo"></div>
+ </div>
+ <form class="quote reveal" id="quoteForm">
+  <h3>Request a quote</h3>
+  <div class="frow">
+   <input name="name" placeholder="Your name *" required>
+   <input name="phone" placeholder="Phone *" type="tel" required>
+  </div>
+  <div class="frow">
+   <select name="type" id="formType"></select>
+   <input name="city" placeholder="Project city">
+  </div>
+  <textarea name="details" rows="4" placeholder="Tell us about the job — size, timing, anything you already know"></textarea>
+  <div class="form-ok" id="formOk"></div>
+  <button class="btn" type="submit" style="justify-content:center">Send my quote request</button>
+  <p style="font-size:13px;color:var(--mut);text-align:center" id="formNote"></p>
+ </form>
+</div></section>
+
+<footer><div class="wrap foot">
+ <div><b style="color:#fff" id="footName"></b><br><span id="footLine"></span></div>
+ <div id="footCredit"></div>
+</div></footer>
+<div class="mobile-call"><a class="c1" id="mCall" href="#contact">Call now</a><a class="c2" href="#contact">Free quote</a></div>
+
+<script>
+/*CONFIG-START*/
+const SITE = {
+  "mode": "demo",
+  "company": "Desert Peak Builders",
+  "shortName": "Desert Peak",
+  "initials": "DP",
+  "industry": "Contractors & Trades",
+  "tagline": "Built right. Finished on schedule.",
+  "phoneDisplay": "(480) 555-0142",
+  "phoneHref": "tel:+14805550142",
+  "email": "hello@desertpeakbuilders.example",
+  "address": "East Valley, Arizona",
+  "hours": [{"d":"Mon–Fri","h":"7:00 AM – 5:00 PM"},{"d":"Saturday","h":"8:00 AM – 12:00 PM"},{"d":"Sunday","h":"Closed"}],
+  "serviceArea": ["Mesa","Gilbert","Chandler","Tempe","Queen Creek","Apache Junction","Scottsdale","Phoenix"],
+  "colors": {"primary":"#e85d04","accent":"#ffb703","ink":"#171310","paper":"#faf6f0"},
+  "hero": {
+    "eyebrow": "Contractors & Trades · East Valley, Arizona",
+    "headline": "The remodel crew your neighbors *already* trust.",
+    "sub": "Kitchens, baths, additions, and the repairs other contractors skip — with a written scope, a real schedule, and one person who answers the phone.",
+    "cta": "Get my free quote",
+    "badgeTitle": "Now booking spring projects",
+    "badgeSub": "Free site visits this week"
+  },
+  "stats": [
+    {"n":"18 yrs","l":"On the tools"},
+    {"n":"240+","l":"Projects finished"},
+    {"n":"4.9★","l":"Average rating"},
+    {"n":"5-yr","l":"Workmanship warranty"}
+  ],
+  "servicesTitle": "One crew for the whole list",
+  "servicesIntro": "No hand-offs, no finger-pointing. The crew that quotes your job is the crew that builds it.",
+  "services": [
+    {"icon":"kitchen","name":"Kitchen Remodels","desc":"Layout, cabinets, counters, lighting, and flooring — one contract, one schedule, dust control included.","points":["Custom & semi-custom cabinets","Quartz, granite & butcher block","Permits handled for you"],"from":"From $28k"},
+    {"icon":"bath","name":"Bathroom Remodels","desc":"Walk-in showers, soaking tubs, heated floors, and tile work that stays watertight for decades.","points":["Curbless walk-in showers","Waterproofing warranty","Aging-in-place options"],"from":"From $16k"},
+    {"icon":"addition","name":"Additions & Casitas","desc":"Extra bedrooms, in-law suites, and garage conversions — permitted, engineered, and built in-house.","points":["Design-build under one roof","HOA & city approvals","Matched roof & stucco"],"from":"From $85k"},
+    {"icon":"patio","name":"Patios & Outdoor Living","desc":"Shade structures, outdoor kitchens, and cool-deck patios made for Arizona summers.","points":["Alumawood & steel shade","Outdoor kitchens & fire pits","Pavers & cool decking"],"from":"From $12k"},
+    {"icon":"repair","name":"Repairs & Punch Lists","desc":"Drywall, doors, trim, stucco cracks, and the small jobs that never make it off your list.","points":["Half-day & full-day rates","Rental turnover punch lists","Photo updates while we work"],"from":"From $450"},
+    {"icon":"floor","name":"Flooring & Tile","desc":"Luxury vinyl, hardwood, and large-format tile installed flat, tight, and on schedule.","points":["Whole-home installs","Subfloor repair included","Dust-free demo options"],"from":"From $6/sq ft"}
+  ],
+  "steps": [
+    {"t":"Site visit & scope","d":"We walk the job together, measure everything, and talk budget honestly — free, no pressure."},
+    {"t":"Written quote","d":"Line-by-line pricing, allowances spelled out, and a start date we put in writing."},
+    {"t":"Build & updates","d":"Daily photo updates, a clean site, and change orders priced before work happens — never after."},
+    {"t":"Walkthrough & warranty","d":"We punch-list together until it's right, then back the workmanship for five years."}
+  ],
+  "projectsTitle": "Work we're proud to put our name on",
+  "projectsIntro": "A look at the kinds of projects we run every month across the East Valley.",
+  "projects": [
+    {"cat":"Kitchens","name":"Mesa Ranch Kitchen","desc":"Walls opened, island added, quartz counters and shaker cabinets throughout.","meta":["6 weeks","Mesa"],"scene":"kitchen"},
+    {"cat":"Baths","name":"Gilbert Spa Bath","desc":"Curbless shower, freestanding tub, heated tile floor.","meta":["4 weeks","Gilbert"],"scene":"bath"},
+    {"cat":"Additions","name":"Queen Creek Casita","desc":"640 sq ft in-law suite with kitchenette and private entry.","meta":["14 weeks","Queen Creek"],"scene":"house"},
+    {"cat":"Outdoor","name":"Chandler Shade Patio","desc":"Steel pergola, outdoor kitchen, and cool-deck overlay.","meta":["3 weeks","Chandler"],"scene":"patio"},
+    {"cat":"Kitchens","name":"Tempe Galley Rebuild","desc":"Full gut to the studs, new electrical, custom pantry wall.","meta":["5 weeks","Tempe"],"scene":"kitchen2"},
+    {"cat":"Additions","name":"Apache Junction Garage Suite","desc":"Garage conversion with bath, mini-split, and separate meter.","meta":["10 weeks","Apache Junction"],"scene":"house2"}
+  ],
+  "estimator": {
+    "types": [
+      {"name":"Kitchen","rate":285,"note":"per sq ft, mid-range scope"},
+      {"name":"Bathroom","rate":340,"note":"per sq ft, full remodel"},
+      {"name":"Addition","rate":265,"note":"per sq ft, permitted & finished"},
+      {"name":"Patio","rate":95,"note":"per sq ft, shade + decking"}
+    ],
+    "finishes": [
+      {"name":"Essential","mult":0.82},
+      {"name":"Mid-range","mult":1},
+      {"name":"High-end","mult":1.45}
+    ]
+  },
+  "about": {
+    "title": "A small crew that answers its own phone",
+    "paras": [
+      "Desert Peak Builders started with a pickup truck, a tile saw, and a simple rule: tell people the real number, then hit it. Eighteen years later the crew is bigger, but the rule hasn't changed.",
+      "We live in the neighborhoods we work in. Most of our jobs come from the house next door to the last one — which is exactly how we like it."
+    ],
+    "checks": ["Licensed, bonded & insured","Written scope before we start","Daily photo updates","5-year workmanship warranty"]
+  },
+  "testimonials": [
+    {"q":"They quoted six weeks and finished in six weeks. The daily photo updates meant I never had to wonder what was happening in my own kitchen.","name":"Sample review","where":"Kitchen remodel · Mesa"},
+    {"q":"Three contractors ghosted us. Desert Peak showed up when they said, priced it in writing, and the shower tile work is flawless.","name":"Sample review","where":"Bathroom remodel · Gilbert"},
+    {"q":"Our casita came in on budget and my mother-in-law moved in before the holidays. Worth every penny.","name":"Sample review","where":"Casita addition · Queen Creek"}
+  ],
+  "testimonialsAreSamples": true,
+  "faqs": [
+    {"q":"How much does a kitchen remodel really cost?","a":"Most East Valley kitchens we build land between $35k and $75k depending on size, cabinets, and whether walls move. The estimator above gives a planning range; your written quote after a free site visit is the real number."},
+    {"q":"Do you handle permits?","a":"Yes. We draw what's needed, submit to the city, and schedule inspections. Permit fees are passed through at cost and listed in your quote."},
+    {"q":"How do payments work?","a":"A modest deposit to schedule, then progress payments tied to completed milestones — never large sums up front. The schedule is in your contract before we start."},
+    {"q":"Can we live in the house during the remodel?","a":"Usually, yes. We seal work areas, run dust control, and keep one bathroom and a basic kitchen setup working whenever possible."},
+    {"q":"What warranty do we get?","a":"Five years on workmanship, plus manufacturer warranties on cabinets, fixtures, and appliances. If something we built fails, we come back and fix it."}
+  ],
+  "contactTitle": "Tell us about the job",
+  "contactIntro": "Call, text, or send the form — you'll hear back from a person, not a call center, usually the same business day."
+};
+/*CONFIG-END*/
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isDemo=SITE.mode==="demo";
+document.title=SITE.company+(isDemo?" — Demo site by Grid Launch Designs":" — Concept redesign by Grid Launch Designs");
+for(const k in SITE.colors)document.documentElement.style.setProperty("--"+k,SITE.colors[k]);
+$("#banner").innerHTML=isDemo
+ ? `Demo site by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — <b>${esc(SITE.company)}</b> is a fictional ${esc(SITE.industry)} business. This is what your website could look like.`
+ : `Concept redesign by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — prepared for <b>${esc(SITE.company)}</b>, not yet launched. Like it? Text <a href="sms:+16233329418">(623) 332-9418</a>.`;
+$("#logoMark").textContent=SITE.initials||SITE.company.split(/\s+/).map(w=>w[0]).slice(0,2).join("");
+$("#logoName").textContent=SITE.company;
+$("#logoSub").textContent=SITE.tagline||SITE.industry;
+const navCall=$("#navCall");navCall.textContent="Call "+SITE.phoneDisplay;navCall.href=SITE.phoneHref;
+$("#mCall").href=SITE.phoneHref;$("#mCall").textContent="Call "+SITE.phoneDisplay;
+$("#burger").onclick=()=>$("#navLinks").classList.toggle("open");
+$$("#navLinks a").forEach(a=>a.onclick=()=>$("#navLinks").classList.remove("open"));
+
+/* hero */
+$("#heroEyebrow").textContent=SITE.hero.eyebrow;
+$("#heroHeadline").innerHTML=esc(SITE.hero.headline).replace(/\*([^*]+)\*/g,'<span class="hl">$1</span>');
+$("#heroSub").textContent=SITE.hero.sub;
+$("#heroCta").textContent=SITE.hero.cta;
+$("#badgeTitle").textContent=SITE.hero.badgeTitle||"";
+if(!SITE.hero.badgeTitle)document.querySelector(".hero-badge").style.display="none";
+$("#badgeSub").textContent=SITE.hero.badgeSub||"";
+if(!(SITE.stats||[]).length)$("#trustRow").style.display="none";
+$("#trustRow").innerHTML=(SITE.stats||[]).map(s=>`<div class="t"><b data-count="${esc(s.n)}">${esc(s.n)}</b><span>${esc(s.l)}</span></div>`).join("");
+$("#heroArt").innerHTML=`<svg viewBox="0 0 520 400" role="img" aria-label="Desert home under construction illustration">
+<rect width="520" height="400" rx="8" fill="#1d150f"/>
+<circle cx="428" cy="76" r="40" fill="#ffb703"/><circle cx="428" cy="76" r="58" fill="none" stroke="#ffb703" stroke-opacity=".35" stroke-width="2"/>
+<path d="M0 300 L110 190 L190 258 L300 150 L410 250 L520 175 L520 400 L0 400Z" fill="#3a2417"/>
+<path d="M0 340 L140 258 L260 322 L390 246 L520 318 L520 400 L0 400Z" fill="#54331d"/>
+<g stroke="#e85d04" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M150 330 V215 L260 150 L370 215 V330"/><path d="M128 222 L260 140 L392 222"/>
+</g>
+<g fill="#ffb703"><rect x="196" y="248" width="42" height="52" rx="3"/><rect x="286" y="248" width="42" height="52" rx="3"/></g>
+<rect x="244" y="272" width="34" height="58" rx="3" fill="#faf6f0"/>
+<g stroke="#faf6f0" stroke-width="4" stroke-linecap="round"><path d="M96 330 V196"/><path d="M96 196 H300"/><path d="M96 196 L150 232"/><path d="M252 196 V238"/></g>
+<rect x="236" y="238" width="32" height="20" fill="#e85d04"/>
+<g fill="#7fb069"><path d="M64 330 q-6-44 6-66 q4 30 12 40 q2-26 12-36 q0 34 8 62Z"/><path d="M436 330 q-5-38 5-56 q4 26 10 34 q2-22 10-30 q0 28 7 52Z"/></g>
+<rect x="0" y="330" width="520" height="70" fill="#241a12"/>
+<g stroke="#ffb703" stroke-width="3" stroke-dasharray="14 10"><path d="M24 364 H496"/></g>
+</svg>`;
+const mq=(SITE.services.map(s=>s.name).join("  ✦  ")+"  ✦  ");
+$("#marquee").textContent=mq+mq;
+
+/* services */
+const ICONS={
+ kitchen:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="1.8"><path d="M4 21V8l8-5 8 5v13"/><path d="M4 12h16M9 21v-5h6v5"/></svg>',
+ bath:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="1.8"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2Z"/><path d="M6 12V6a2 2 0 0 1 4 0"/></svg>',
+ addition:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="1.8"><rect x="3" y="10" width="12" height="10"/><path d="M15 14h6v6h-6M9 10V4h6v6"/></svg>',
+ patio:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="1.8"><circle cx="17" cy="6" r="3"/><path d="M3 21h18M6 21v-8M18 21v-8M3 13h18"/></svg>',
+ repair:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="1.8"><path d="M14 7l3 3L8 19H5v-3l9-9Z"/><path d="M13 5l6 6"/></svg>',
+ floor:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e85d04" stroke-width="1.8"><path d="M3 17l9-5 9 5-9 5-9-5Z"/><path d="M3 12l9-5 9 5"/></svg>'};
+$("#svcTitle").textContent=SITE.servicesTitle;
+$("#svcIntro").textContent=SITE.servicesIntro;
+$("#svcGrid").innerHTML=SITE.services.map(s=>`<article class="svc reveal"><div class="ic">${ICONS[s.icon]||ICONS.repair}</div>
+<h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+${s.points?`<ul>${s.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
+${s.from?`<div class="from">${esc(s.from)}</div>`:""}</article>`).join("");
+
+/* process */
+$("#steps").innerHTML=SITE.steps.map((s,i)=>`<div class="step reveal"><div class="num">0${i+1}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join("");
+
+/* projects */
+const SCENES={
+ kitchen:['#f6e3ce','#e85d04','M40 150h320M70 150V90h90v60M240 150V80h90v70M70 90l45-34 45 34M240 80l45-30 45 30'],
+ bath:['#dceef2','#2a7f9e','M60 140h280v14a34 34 0 0 1-34 34H94a34 34 0 0 1-34-34v-14ZM92 140V72a20 20 0 0 1 40 0'],
+ house:['#f3e2c7','#b45309','M70 190V110l130-70 130 70v80M150 190v-56h60v56M96 190v-40h34v40M272 190v-40h34v40'],
+ patio:['#fdeeda','#e07a2f','M50 190h300M84 190V96M316 190V96M50 96h300M50 96l50-34h200l50 34'],
+ kitchen2:['#efe6da','#8a5a2b','M40 160h320M84 160V84h70v76M246 160V84h70v76M84 84h232'],
+ house2:['#e8e0d2','#6b4f2a','M60 190V116l140-66 140 66v74M140 190v-62h120v62M140 152h120']};
+function sceneSVG(key){
+ const [bg,fg,path]=SCENES[key]||SCENES.house;
+ return `<svg viewBox="0 0 400 205" preserveAspectRatio="xMidYMid slice"><rect width="400" height="205" fill="${bg}"/>
+ <circle cx="338" cy="42" r="24" fill="#ffb703" opacity=".85"/>
+ <path d="M0 205 L90 140 L180 178 L280 128 L400 180 L400 205Z" fill="${fg}" opacity=".18"/>
+ <g fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></g></svg>`;
+}
+$("#projTitle").textContent=SITE.projectsTitle;
+$("#projIntro").textContent=SITE.projectsIntro;
+const cats=["All",...new Set(SITE.projects.map(p=>p.cat))];
+$("#projTabs").innerHTML=cats.map((c,i)=>`<button class="tab${i===0?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+function renderProjects(cat){
+ $("#projGrid").innerHTML=SITE.projects.filter(p=>cat==="All"||p.cat===cat).map(p=>`
+ <article class="proj"><div class="scene">${sceneSVG(p.scene)}<span class="tag">${esc(p.cat)}</span></div>
+ <div class="body"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+ <div class="meta">${(p.meta||[]).map(m=>`<span>${esc(m)}</span>`).join("")}</div></div></article>`).join("");
+}
+renderProjects("All");
+$$("#projTabs .tab").forEach(b=>b.onclick=()=>{$$("#projTabs .tab").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderProjects(b.dataset.cat);});
+
+/* estimator */
+let estT=0,estF=1;
+$("#estType").innerHTML=SITE.estimator.types.map((t,i)=>`<button data-i="${i}" class="${i===0?"on":""}">${esc(t.name)}</button>`).join("");
+$("#estFinish").innerHTML=SITE.estimator.finishes.map((f,i)=>`<button data-i="${i}" class="${i===1?"on":""}">${esc(f.name)}</button>`).join("");
+const money=n=>"$"+(Math.round(n/500)*500).toLocaleString("en-US");
+function estCalc(){
+ const size=+$("#estSize").value,t=SITE.estimator.types[estT],f=SITE.estimator.finishes[estF];
+ $("#estSizeVal").textContent=size.toLocaleString()+" sq ft";
+ const mid=size*t.rate*f.mult;
+ $("#estAmt").textContent=money(mid*.88)+" – "+money(mid*1.14);
+ $("#estNote").textContent=`${t.name}, ${f.name.toLowerCase()} finish — ${t.note}. Planning range only; your written quote is the real number.`;
+}
+$$("#estType button").forEach(b=>b.onclick=()=>{estT=+b.dataset.i;$$("#estType button").forEach(x=>x.classList.toggle("on",x===b));estCalc();});
+$$("#estFinish button").forEach(b=>b.onclick=()=>{estF=+b.dataset.i;$$("#estFinish button").forEach(x=>x.classList.toggle("on",x===b));estCalc();});
+$("#estSize").oninput=estCalc;estCalc();
+
+/* about */
+$("#aboutArt").innerHTML=`<svg viewBox="0 0 560 440" role="img" aria-label="Crew framing a home illustration">
+<rect width="560" height="440" fill="#f3eadd"/>
+<circle cx="470" cy="80" r="44" fill="#ffb703"/>
+<path d="M0 360 L150 262 L300 336 L440 252 L560 330 L560 440 L0 440Z" fill="#e3cdb2"/>
+<g stroke="#171310" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M120 360 V200 L280 110 L440 200 V360"/><path d="M96 208 L280 96 L464 208"/>
+<path d="M180 360 V232 M280 360 V176 M380 360 V232 M120 282 H440"/></g>
+<g><circle cx="222" cy="292" r="15" fill="#e85d04"/><path d="M222 307 v34 M222 318 l-24 14 M222 318 l26-16 M222 341 l-16 26 M222 341 l18 26" stroke="#171310" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<g><circle cx="338" cy="292" r="15" fill="#2a7f9e"/><path d="M338 307 v34 M338 318 l-26-14 M338 318 l24 12 M338 341 l-16 26 M338 341 l18 26" stroke="#171310" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<rect x="0" y="366" width="560" height="74" fill="#d9bd97"/>
+</svg>`;
+$("#aboutTitle").textContent=SITE.about.title;
+$("#aboutParas").innerHTML=SITE.about.paras.map(p=>`<p>${esc(p)}</p>`).join("");
+$("#aboutChecks").innerHTML=(SITE.about.checks||[]).map(c=>`<li>${esc(c)}</li>`).join("");
+$("#areaChips").innerHTML=SITE.serviceArea.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+
+/* testimonials */
+let ti=0;
+function showT(){
+ const t=SITE.testimonials[ti];if(!t)return;
+ $("#tQuote").textContent="“"+t.q+"”";$("#tWho").textContent=t.name;$("#tWhere").textContent=t.where||"";
+}
+if(SITE.testimonials&&SITE.testimonials.length){
+ showT();
+ $("#tPrev").onclick=()=>{ti=(ti-1+SITE.testimonials.length)%SITE.testimonials.length;showT();};
+ $("#tNext").onclick=()=>{ti=(ti+1)%SITE.testimonials.length;showT();};
+ setInterval(()=>{ti=(ti+1)%SITE.testimonials.length;showT();},7000);
+ $("#tNote").textContent=SITE.testimonialsAreSamples?"Sample reviews shown for this fictional demo brand — a real build carries your actual customer reviews, added only with permission.":"";
+}else{$("#testiSec").style.display="none";}
+
+/* faq */
+$("#faqList").innerHTML=SITE.faqs.map(f=>`<div class="qa"><button>${esc(f.q)}<span class="plus">+</span></button><div class="a"><p>${esc(f.a)}</p></div></div>`).join("");
+$$(".qa button").forEach(b=>b.onclick=()=>{
+ const qa=b.parentElement,was=qa.classList.contains("open");
+ $$(".qa").forEach(x=>x.classList.remove("open"));
+ if(!was)qa.classList.add("open");
+});
+
+/* contact */
+$("#contactTitle").textContent=SITE.contactTitle;
+$("#contactIntro").textContent=SITE.contactIntro;
+$("#cinfo").innerHTML=`
+ <div><b>Call or text</b><a href="${SITE.phoneHref}">${esc(SITE.phoneDisplay)}</a></div>
+ ${SITE.email?`<div><b>Email</b><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></div>`:""}
+ <div><b>Based in</b><span>${esc(SITE.address)}</span></div>
+ <div><b>Hours</b><span>${SITE.hours.map(h=>esc(h.d)+": "+esc(h.h)).join("<br>")}</span></div>`;
+$("#formType").innerHTML=SITE.services.map(s=>`<option>${esc(s.name)}</option>`).join("")+"<option>Something else</option>";
+$("#formNote").textContent=isDemo?"Demo form — submissions go to Grid Launch Designs, not a real contractor.":"Concept form — on launch, requests go straight to "+SITE.company+".";
+$("#quoteForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=new FormData(e.target).get("name");
+ const ok=$("#formOk");ok.style.display="block";
+ ok.textContent=isDemo
+  ?`Thanks, ${name}! This is a demo form, so nothing was sent to a contractor — but this is exactly how fast your real quote requests would land. Want one like it? Text (623) 332-9418.`
+  :`Thanks, ${name}! On the launched site this request goes straight to ${SITE.company}. Concept by Grid Launch Designs — text (623) 332-9418 to make it real.`;
+ e.target.querySelector("button[type=submit]").textContent="Request noted ✓";
+};
+$("#footName").textContent=SITE.company;
+$("#footLine").textContent=SITE.tagline+" · "+SITE.address+" · "+SITE.phoneDisplay;
+$("#footCredit").innerHTML=isDemo
+ ?`Demo website by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> · Fictional business — no real services offered here.`
+ :`Concept redesign by <a href="https://gridlaunchdesigns.com">Grid Launch Designs</a> — not yet launched. Text (623) 332-9418.`;
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+$$(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
