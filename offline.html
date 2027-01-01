@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<title>Offline | Grid Launch Designs</title>
+<style>
+  body{margin:0;background:#080d12;color:#f3f6f4;font-family:system-ui,Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
+  main{max-width:480px;text-align:center}
+  h1{font-size:28px;margin:0 0 12px}
+  p{color:#9ca9ad;line-height:1.6}
+  a{color:#0b1206;background:#6fcb14;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;display:inline-block;margin-top:12px}
+  .plain{background:none;color:#c6ff3d;padding:12px 8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>You're offline</h1>
+  <p>Grid Launch Designs needs a connection to load. Check your signal and try again — or text us and we'll pick it up from there.</p>
+  <a href="/">Try again</a>
+  <a class="plain" href="sms:+16233329418">Text (623) 332-9418</a>
+</main>
+<script>
+  window.addEventListener('online', function () { window.location.reload(); });
+</script>
+</body>
+</html>
