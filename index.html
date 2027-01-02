@@ -1105,8 +1105,8 @@ html.gl-slow{scroll-behavior:auto}
 
     <!-- 8 CHAT -->
     <article class="tool-card"><span class="card-index">Tool 08 / Instant answers</span><h3>Live chat widget</h3><p>A chat box on every page that answers the basics instantly and points visitors to call, book, or request a quote. The demo below replies automatically — it’s a demo, not a real person, and nothing you type is sent anywhere.</p><p class="tool-fit">Fits: <b>Growth &amp; Commerce</b> · Best for: services, stores, clinics</p><span class="tool-price">Add-on — priced in your quote</span>
-      <div class="demo"><div class="demo-label"><span>Live demo</span><b>Demo chat — automated replies</b></div>
-        <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-msg bot">Hi! This is a demo chat box. Ask me about <em>hours</em>, <em>prices</em>, or <em>booking</em> — or type <em>human</em> to see what happens then.</div></div>
+      <div class="demo"><div class="demo-label"><span>Live demo</span><b>Live AI chat — ask Grid Launch</b></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-msg bot">Hi! I'm the Grid Launch Designs assistant. Ask me about <em>prices</em>, <em>booking</em>, or <em>getting a quote</em> — or text us at (623) 332-9418.</div></div>
         <form class="chat-row" id="chatForm"><input type="text" id="chatInput" placeholder="Type a message…" aria-label="Chat message" autocomplete="off"><button class="button button-lime" type="submit">Send</button></form>
       </div>
       <button class="button button-outline tool-add" type="button" data-tool-add="chat">Add to my quote ↗</button></article>
@@ -2201,25 +2201,36 @@ html.gl-slow{scroll-behavior:auto}
   document.getElementById('testiPrev').addEventListener('click',function(){ testiIdx=(testiIdx+TESTIS.length-1)%TESTIS.length; testiShow(); });
   document.getElementById('testiNext').addEventListener('click',function(){ testiIdx=(testiIdx+1)%TESTIS.length; testiShow(); });
   testiShow();
-  // 8 · Demo chat with canned replies
-  var chatLog=document.getElementById('chatLog');
+  // 8 · AI chat (Gemini via /api/chat, canned fallback)
+  var chatLog=document.getElementById('chatLog'), chatHistory=[];
   function chatAdd(cls,text){
     var d=document.createElement('div'); d.className='chat-msg '+cls; d.textContent=text;
-    chatLog.appendChild(d); chatLog.scrollTop=chatLog.scrollHeight;
+    chatLog.appendChild(d); chatLog.scrollTop=chatLog.scrollHeight; return d;
+  }
+  function chatFallback(v){
+    var t=v.toLowerCase();
+    if(/price|cost|quote|much/.test(t)) return 'Packages: Portfolio $950, Business $1,500, Growth $2,750, Commerce/Custom from $3,500. Care plans $89/$179 a month, Website Audit $149. Text (623) 332-9418 for an exact quote.';
+    if(/book|appoint|schedule|consult/.test(t)) return 'You can book a free consultation with the booking button on this page, or text (623) 332-9418 and we will set it up.';
+    if(/human|person|someone|call|phone|text/.test(t)) return 'Of course — text first at (623) 332-9418 or email '+GL_EMAIL+'. We reply within one business day.';
+    if(/hour|open|close/.test(t)) return 'We are in Mesa, Arizona and take project inquiries online anytime. Text (623) 332-9418 or email '+GL_EMAIL+'.';
+    return 'Thanks! AI chat is not answering right now — text (623) 332-9418 or email '+GL_EMAIL+' and we will reply within one business day.';
   }
   document.getElementById('chatForm').addEventListener('submit',function(e){
     e.preventDefault();
     var input=document.getElementById('chatInput'), v=input.value.trim();
     if(!v) return;
-    chatAdd('me',v); input.value='';
-    var t=v.toLowerCase(), reply;
-    if(/hour|open|close/.test(t)) reply='Demo reply: a live chat would answer from the business’s real hours — for this demo studio, inquiries are answered by email at '+GL_EMAIL+' or by phone at (623) 332-9418.';
-    else if(/price|cost|quote|much/.test(t)) reply='Demo reply: prices would come from the business’s real price list. Here, packages run $950–$2,750 and stores from $3,500 — the quote builder at the top of this page prepares an exact one.';
-    else if(/book|appoint|schedule/.test(t)) reply='Demo reply: booking questions route straight to the scheduler — pick a service, day, and time, and it’s confirmed on the spot. Try the booking demo on this page.';
-    else if(/human|person|someone|call/.test(t)) reply='Demo reply: of course — a real chat hands off to a person or offers a call-back. This demo can’t do that, but the real studio answers at (623) 332-9418.';
-    else if(/hi|hello|hey/.test(t)) reply='Hello! Demo chat here — ask me about hours, prices, or booking and I’ll show you an automatic reply.';
-    else reply='Demo reply: thanks! A live chat would answer common questions instantly and pass anything tricky to the owner with your contact details — nothing gets lost.';
-    setTimeout(function(){ chatAdd('bot',reply); },450);
+    chatAdd('me',v); input.value=''; input.disabled=true;
+    var wait=chatAdd('bot','Typing…');
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:v,history:chatHistory})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
+      .then(function(x){
+        var reply=(x.ok&&x.d&&x.d.reply)?x.d.reply:chatFallback(v);
+        wait.textContent=reply;
+        chatHistory.push({role:'user',text:v},{role:'model',text:reply});
+        chatHistory=chatHistory.slice(-6);
+      })
+      .catch(function(){ wait.textContent=chatFallback(v); })
+      .finally(function(){ input.disabled=false; input.focus(); chatLog.scrollTop=chatLog.scrollHeight; });
   });
   // 9 · Email signup demo
   document.getElementById('demoSignup').addEventListener('submit',function(e){
